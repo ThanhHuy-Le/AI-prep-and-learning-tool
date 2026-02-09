@@ -11,8 +11,9 @@
 
 ## 2. Tech Stack
 
-*   **Core:** React 19, TypeScript, Vite.
+*   **Core:** React 19, TypeScript, Vite (ESM Mode).
 *   **Styling:** TailwindCSS v4 (using the generic user-centric design system).
+*   **Content Rendering:** `react-markdown` + `remark-gfm` + Custom Components (Pure Markdown architecture).
 *   **State Management:** Zustand (lightweight, hook-based state).
 *   **Testing:** Vitest (Unit tests), React Testing Library (Component tests).
 *   **AI Integration:** Google Gemini API (Active via `@google/genai`).
@@ -23,9 +24,10 @@
 The application follows a **Data-Driven Architecture**. The UI is a shell that renders content based on a structured Schema.
 
 ### Data Model
-*   **Module:** The top-level container (e.g., "Why Nations Fail"). Contains metadata and a list of Sections.
+*   **Module:** The top-level container (e.g., "Why Nations Fail"). Contains metadata and a reference to a **Master Doc** (Markdown file).
 *   **Section:** Can be of type `content` (Slides) or `quiz` (Questions).
-*   **Slide:** A single screen of content. Supports `text` (Markdown), `image`, etc.
+*   **Slide:** A single screen of content. References an external **Markdown File** (`public/content/...`).
+*   **Question:** Supports `multiple-choice` (deterministic) and `short-answer` (AI-graded).
 
 **Schema Definition:** `src/data/modules/schema.ts`
 
@@ -76,7 +78,8 @@ App.tsx
 ### AI Integration
 *   **UI:** `src/components/chat/AIChat.tsx` provides a floating chat window.
 *   **Service:** `src/services/ai.ts` connects to Google Gemini via `@google/genai`.
-*   **Context Injection:** When a user asks a question, we inject the *Current Module Title* and *Current Section Title* as system context so the AI knows what the user is studying.
+*   **Context Injection:** The system pushes the **Master Document** (`master.md`) into the AI context, allowing it to "read the book" and answer user questions accurately.
+*   **AI Grading:** The `QuizEngine` sends short-answer responses to the AI, which evaluates them against the Master Doc context and returns a specific grade and feedback.
 
 ## 5. File Map
 
