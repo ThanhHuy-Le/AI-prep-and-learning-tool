@@ -27,5 +27,5 @@ describe('AI Service Connection Debug', () => {
         expect(response).toBeDefined();
         expect(typeof response).toBe('string');
         expect(response.length).toBeGreaterThan(0);
-    });
+    }, 20000);
 });

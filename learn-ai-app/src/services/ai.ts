@@ -1,9 +1,8 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 import type { Module, ContentSection, QuizSection } from "../data/modules/schema.ts";
 
 // Initialize Gemini lazily
-let genAI: GoogleGenerativeAI | null = null;
-let model: any = null;
+let ai: GoogleGenAI | null = null;
 
 export interface AIContext {
     module: Module;
@@ -24,9 +23,8 @@ export const generateResponse = async (userMessage: string, context?: AIContext)
     }
 
     try {
-        if (!genAI) {
-            genAI = new GoogleGenerativeAI(API_KEY);
-            model = genAI.getGenerativeModel({ model: "gemini-1.5-flash-001" });
+        if (!ai) {
+            ai = new GoogleGenAI({ apiKey: API_KEY });
         }
 
         // 2. Build System Prompt with Context
@@ -55,21 +53,20 @@ You can explain concepts if the user is stuck, but refuse to provide the letter 
         }
 
         // 4. Standard Generation
-        const result = await model.generateContent({
-            contents: [
-                { role: 'model', parts: [{ text: systemPrompt }] },
-                { role: 'user', parts: [{ text: userMessage }] }
-            ]
+        // Combine system prompt and user message for the content
+        const finalPrompt = `${systemPrompt}\n\nUSER QUESTION:\n${userMessage}`;
+
+        const response = await ai.models.generateContent({
+            model: "gemini-2.5-pro",
+            contents: finalPrompt,
         });
 
-        const response = result.response;
-        return response.text();
+        return response.text || "No response received.";
 
     } catch (error: any) {
         console.error("AI Service Error Details:", error);
 
-        // Return more specific error message if possible
-        if (error.message?.includes('API key not valid')) {
+        if (error.message?.includes('API key')) {
             return "Error: Invalid API Key. Please check your .env file.";
         }
 

@@ -15,7 +15,7 @@
 *   **Styling:** TailwindCSS v4 (using the generic user-centric design system).
 *   **State Management:** Zustand (lightweight, hook-based state).
 *   **Testing:** Vitest (Unit tests), React Testing Library (Component tests).
-*   **AI Integration:** Google Gemini API (Service abstraction layer ready).
+*   **AI Integration:** Google Gemini API (Active via `@google/genai`).
 *   **Router:** React Router DOM (installed but currently using conditional rendering for the single-module pilot).
 
 ## 3. Architecture
@@ -75,7 +75,7 @@ App.tsx
 
 ### AI Integration
 *   **UI:** `src/components/chat/AIChat.tsx` provides a floating chat window.
-*   **Service:** `src/services/ai.ts` contains the logic to call the LLM.
+*   **Service:** `src/services/ai.ts` connects to Google Gemini via `@google/genai`.
 *   **Context Injection:** When a user asks a question, we inject the *Current Module Title* and *Current Section Title* as system context so the AI knows what the user is studying.
 
 ## 5. File Map
@@ -91,7 +91,7 @@ App.tsx
 | **`src/components/learn/QuizEngine.tsx`** | Manages quiz state (selected options, scoring). Displays feedback. |
 | **`src/components/learn/CompletionScreen.tsx`** | (**NEW**) Success screen with confetti and reset logic. |
 | **`src/components/chat/AIChat.tsx`** | The floating AI chat widget. |
-| **`src/services/ai.ts`** | Abstraction layer for Gemini API calls. Currently mocked for local dev. |
+| **`src/services/ai.ts`** | Abstraction layer for Gemini API calls. **ACTIVE.** |
 
 ## 6. How to Contribute
 
