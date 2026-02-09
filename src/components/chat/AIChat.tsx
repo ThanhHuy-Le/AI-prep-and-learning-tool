@@ -18,7 +18,7 @@ export const AIChat: React.FC = () => {
     const scrollRef = useRef<HTMLDivElement>(null);
 
     // Context from store
-    const { currentModule, currentSectionIndex } = useStore();
+    // Context from store (accessed directly in handler)
 
     useEffect(() => {
         if (scrollRef.current) {

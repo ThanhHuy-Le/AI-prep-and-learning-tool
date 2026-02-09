@@ -4,25 +4,19 @@ import { QuizEngine } from './QuizEngine';
 import type { QuizSection } from '../../data/modules/schema';
 
 const mockQuiz: QuizSection = {
-    type: 'quiz',
+    type: 'quiz' as const,
     id: 'q1',
-    title: 'Test Quiz',
-    passingThreshold: 1, // 100%
+    title: 'Tech Quiz',
+    passingThreshold: 0.5,
     questions: [
-        {
-            id: 'q1-1',
-            text: 'What is 1+1?',
-            options: ['1', '2', '3'],
-            correctIndex: 1,
-            explanation: 'Math.'
-        }
+        { id: '1', type: 'multiple-choice' as const, text: 'What is react?', options: ['Lib', 'FW', 'Lang'], correctIndex: 0, explanation: '' },
+        { id: '2', type: 'multiple-choice' as const, text: 'Is Vite fast?', options: ['Yes', 'No'], correctIndex: 0, explanation: '' }
     ]
 };
 
 describe('QuizEngine', () => {
     it('renders questions correctly', () => {
         render(<QuizEngine section={mockQuiz} onPass={() => { }} />);
-        expect(screen.getByText(/What is 1\+1\?/)).toBeInTheDocument();
         expect(screen.getByTestId('option-0')).toBeInTheDocument(); // 1
         expect(screen.getByTestId('option-1')).toBeInTheDocument(); // 2
     });

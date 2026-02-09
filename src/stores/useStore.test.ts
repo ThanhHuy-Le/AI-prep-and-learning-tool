@@ -27,7 +27,16 @@ const createMockModule = (): Module => ({
             id: 'quiz-1',
             title: 'Check',
             passingThreshold: 1,
-            questions: [{ id: 'q1', text: '?', options: ['A', 'B'], correctIndex: 0, explanation: '' }]
+            questions: [
+                {
+                    id: 'q1',
+                    type: 'multiple-choice',
+                    text: 'Is this a quiz?',
+                    options: ['Yes', 'No'],
+                    correctIndex: 0,
+                    explanation: 'Yes it is'
+                }
+            ]
         },
         {
             type: 'content',

@@ -4,6 +4,7 @@ export const whyNationsFailModule: Module = {
     id: 'why-nations-fail',
     title: 'Why Nations Fail: The Origins of Power, Prosperity, and Poverty',
     description: 'Understand the critical role of political and economic institutions in determining the fate of nations.',
+    masterDoc: 'master.md',
     metadata: {
         nextRecommendations: []
     },
@@ -17,55 +18,15 @@ export const whyNationsFailModule: Module = {
                     id: 'slide-1.1',
                     type: 'content',
                     title: 'The Tale of Two Nogales',
-                    content: [
-                        {
-                            type: 'text',
-                            content: `
-**Nogales, Arizona** and **Nogales, Sonora**. One city, divided by a fence.
-
-On one side:
-*   Average income: $30,000
-*   High life expectancy
-*   Paved roads, law and order, functioning healthcare.
-
-On the other side, just feet away:
-*   Average income: $10,000
-*   High infant mortality
-*   Poor infrastructure, crime, corruption.
-
-**Why?** Same geography, same culture, same climate. The difference is **Institutions**.
-              `
-                        },
-                        {
-                            type: 'image',
-                            url: 'https://images.unsplash.com/photo-1592496001020-d31bd830651f?auto=format&fit=crop&q=80&w=1000',
-                            alt: 'Border fence separating two cities',
-                            caption: 'The border fence is not just a physical barrier, but an institutional one.'
-                        }
-                    ]
+                    markdownFile: 'slides/slide-1.1.md',
+                    content: [] // Empty inline content as we use markdownFile
                 },
                 {
                     id: 'slide-1.2',
                     type: 'content',
                     title: 'Implicit vs. Extractive Institutions',
-                    content: [
-                        {
-                            type: 'text',
-                            content: `
-Acemoglu and Robinson argue that institutions generally fall into two categories:
-
-### 1. Inclusive Institutions
-*   **Political:** Pluralistic power sharing, rule of law, democratic accountability.
-*   **Economic:** Secure property rights, open markets, freedom to contract, access to education.
-*   **Result:** Innovation, investment, and sustained growth.
-
-### 2. Extractive Institutions
-*   **Political:** Power concentrated in the hands of a few (elite), lack of constraints.
-*   **Economic:** Designed to extract resources from the many for the benefit of the few.
-*   **Result:** Stagnation, poverty, and instability.
-              `
-                        }
-                    ]
+                    markdownFile: 'slides/slide-1.2.md',
+                    content: []
                 }
             ]
         },
@@ -78,6 +39,7 @@ Acemoglu and Robinson argue that institutions generally fall into two categories
             questions: [
                 {
                     id: 'q1',
+                    type: 'multiple-choice',
                     text: 'What is the primary reason given for the difference between Nogales, AZ and Nogales, Sonora?',
                     options: [
                         'Geographical differences (Climate, Soil)',
@@ -90,6 +52,7 @@ Acemoglu and Robinson argue that institutions generally fall into two categories
                 },
                 {
                     id: 'q2',
+                    type: 'multiple-choice',
                     text: 'Which of the following is a characteristic of Extractive Institutions?',
                     options: [
                         'Secure property rights for all citizens',
@@ -138,15 +101,10 @@ Extractive political institutions enrich the elite, who use that wealth to conso
             questions: [
                 {
                     id: 'q3',
-                    text: 'How do inclusive economic institutions foster growth?',
-                    options: [
-                        'By printing more money',
-                        'By encouraging innovation through secure property rights and level playing fields',
-                        'By ensuring the government owns all factories',
-                        'By restricting trade with other nations'
-                    ],
-                    correctIndex: 1,
-                    explanation: 'Innovation requires the assurance that you can keep the fruits of your labor.'
+                    type: 'short-answer',
+                    text: 'In your own words, explain how inclusive economic institutions foster growth.',
+                    gradingLogic: 'ai',
+                    explanation: 'Key points: Innovation, secure property rights, level playing field, incentives.'
                 }
             ]
         }

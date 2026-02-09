@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest';
-import { generateResponse, AIContext } from './ai';
+import { generateResponse, type AIContext } from './ai';
 import { whyNationsFailModule } from '../data/modules/why-nations-fail';
 
 // Integration Tests for AI Service
