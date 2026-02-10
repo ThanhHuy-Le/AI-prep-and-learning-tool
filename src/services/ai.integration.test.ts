@@ -1,9 +1,42 @@
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest';
 import { generateResponse, type AIContext } from './ai';
-import { whyNationsFailModule } from '../data/modules/why-nations-fail';
+import type { Module, ContentSection } from '../data/modules/schema';
+
+// Inline mock module to replace deleted why-nations-fail.ts
+const mockModule: Module = {
+    id: 'test-module',
+    title: 'Why Nations Fail',
+    description: 'A test module about institutional economics.',
+    sections: [
+        {
+            type: 'content' as const,
+            id: 'intro',
+            title: 'Introduction',
+            content: [
+                {
+                    id: 's1',
+                    type: 'content' as const,
+                    title: 'Slide 1',
+                    content: [{ type: 'text' as const, content: 'Institutions are the key to understanding economic development.' }]
+                }
+            ]
+        },
+        {
+            type: 'quiz' as const,
+            id: 'quiz-1',
+            title: 'Quiz 1',
+            passingThreshold: 0.5,
+            questions: [
+                { id: 'q1', type: 'multiple-choice' as const, text: 'What matters most?', options: ['Institutions', 'Geography'], correctIndex: 0 }
+            ]
+        }
+    ],
+    metadata: {
+        nextRecommendations: []
+    }
+};
 
 // Integration Tests for AI Service
-// These run against the real API logic but use special "TEST_" flags to avoid hitting quotas or needing keys in CI
 describe('AI Service Integration', () => {
 
     beforeAll(() => {
@@ -21,32 +54,28 @@ describe('AI Service Integration', () => {
     });
 
     it('CONTEXT Test: Should correctly construct system prompt from module data', async () => {
-        // Construct a mock context
         const mockContext: AIContext = {
-            module: whyNationsFailModule,
-            section: whyNationsFailModule.sections[0], // Intro (Content)
+            module: mockModule,
+            section: mockModule.sections[0],
             slideIndex: 0
         };
 
         const response = await generateResponse("TEST_VERIFY_CONTEXT", mockContext);
 
-        // Use Type Assertion for the known structure of the mock module
-        const expectedSectionTitle = whyNationsFailModule.sections[0].title;
-        // Access content safely. We know section[0] is content type from our mock data file
-        const firstSlideContent = (whyNationsFailModule.sections[0] as any).content[0].content[0].content;
+        const expectedSectionTitle = mockModule.sections[0].title;
+        const firstSlideContent = (mockModule.sections[0] as ContentSection).content[0].content[0].content;
 
         expect(response).toContain('SYSTEM_PROMPT_DUMP');
-        expect(response).toContain(`Module: "${whyNationsFailModule.title}"`);
+        expect(response).toContain(`Module: "${mockModule.title}"`);
         expect(response).toContain(`Section: "${expectedSectionTitle}"`);
         expect(response).toContain(firstSlideContent);
     });
 
     it('QUIZ Context: Should include strict "Do not answer" instructions', async () => {
-        // Find the quiz section
-        const quizSectionIndex = whyNationsFailModule.sections.findIndex(s => s.type === 'quiz');
+        const quizSectionIndex = mockModule.sections.findIndex(s => s.type === 'quiz');
         const mockContext: AIContext = {
-            module: whyNationsFailModule,
-            section: whyNationsFailModule.sections[quizSectionIndex],
+            module: mockModule,
+            section: mockModule.sections[quizSectionIndex],
             slideIndex: 0
         };
 

@@ -116,7 +116,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({ section, onPass, onNext 
                                     onClick={() => handleSelect(q.id, idx)}
                                     disabled={isSubmitted || isGrading}
                                     className={buttonClass}
-                                    data-testid={`option-${idx}`}
+                                    data-testid={`option-${q.id}-${idx}`}
                                 >
                                     <div className="flex items-center justify-between">
                                         <span>{option}</span>

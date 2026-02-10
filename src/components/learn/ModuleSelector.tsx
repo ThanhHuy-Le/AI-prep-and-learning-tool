@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { whyNationsFailModule } from '../../data/modules/why-nations-fail';
+
 import { useStore } from '../../stores/useStore';
 import { moduleLoader } from '../../services/moduleLoader';
 import type { Module } from '../../data/modules/schema';
@@ -15,9 +15,6 @@ export const ModuleSelector: React.FC = () => {
             const fetched = await moduleLoader.getAllModules();
             if (fetched.length > 0) {
                 setModules(fetched);
-            } else {
-                // Fallback to hardcoded if no dynamic modules found (for demo/dev)
-                setModules([whyNationsFailModule]);
             }
             setLoading(false);
         };

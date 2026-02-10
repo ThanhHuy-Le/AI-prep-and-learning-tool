@@ -1,24 +1,41 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { loadModuleContent } from './contentLoader';
 
-// Mocking the raw imports
-// In a real Vite app, we use import.meta.glob, but for unit tests we can mock a mapping function
-// We will assume loadModuleContent takes a map of "filename" -> "content" for testing purposes
-// or uses a mocked internal helper.
+// Mock global fetch
+const fetchMock = vi.fn();
+vi.stubGlobal('fetch', fetchMock);
 
 describe('contentLoader', () => {
-    it('should load master document content', async () => {
-        const mockFiles = {
-            '/modules/test-module/master.md': '# Master Doc Content'
-        };
+    beforeEach(() => {
+        fetchMock.mockClear();
+    });
 
-        const content = await loadModuleContent('test-module', 'master.md', mockFiles);
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    it('should load content from a valid path', async () => {
+        fetchMock.mockResolvedValueOnce({
+            ok: true,
+            text: async () => '# Master Doc Content'
+        });
+
+        const content = await loadModuleContent('learning_modules/test-module/slides/slide.md');
+        expect(fetchMock).toHaveBeenCalledWith('/learning_modules/test-module/slides/slide.md');
         expect(content).toBe('# Master Doc Content');
     });
 
-    it('should return null if file not found', async () => {
-        const mockFiles = {};
-        const content = await loadModuleContent('test-module', 'missing.md', mockFiles);
-        expect(content).toBeNull();
+    it('should return error text if file not found', async () => {
+        fetchMock.mockResolvedValueOnce({ ok: false });
+
+        const content = await loadModuleContent('learning_modules/test-module/missing.md');
+        expect(content).toBe('# Error Loading Content');
+    });
+
+    it('should handle network errors gracefully', async () => {
+        fetchMock.mockRejectedValueOnce(new Error('Network error'));
+
+        const content = await loadModuleContent('learning_modules/test-module/broken.md');
+        expect(content).toBe('# Error');
     });
 });

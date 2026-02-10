@@ -17,8 +17,8 @@ const mockQuiz: QuizSection = {
 describe('QuizEngine', () => {
     it('renders questions correctly', () => {
         render(<QuizEngine section={mockQuiz} onPass={() => { }} />);
-        expect(screen.getByTestId('option-0')).toBeInTheDocument(); // 1
-        expect(screen.getByTestId('option-1')).toBeInTheDocument(); // 2
+        expect(screen.getByTestId('option-1-0')).toBeInTheDocument(); // Q1 Opt 1
+        expect(screen.getByTestId('option-2-0')).toBeInTheDocument(); // Q2 Opt 1
     });
 
     it('Submit button is disabled initially', () => {
@@ -29,7 +29,8 @@ describe('QuizEngine', () => {
 
     it('Submit button enabled after selecting option', () => {
         render(<QuizEngine section={mockQuiz} onPass={() => { }} />);
-        fireEvent.click(screen.getByTestId('option-1'));
+        fireEvent.click(screen.getByTestId('option-1-1'));
+        fireEvent.click(screen.getByTestId('option-2-1'));
         const submitBtn = screen.getByRole('button', { name: /Submit Answers/i });
         expect(submitBtn).toBeEnabled();
     });
@@ -37,8 +38,11 @@ describe('QuizEngine', () => {
     it('Shows error message on wrong answer', async () => {
         render(<QuizEngine section={mockQuiz} onPass={() => { }} />);
 
-        // Select wrong answer '1' (Index 0 is '1')
-        fireEvent.click(screen.getByTestId('option-0'));
+        // Answer Q1 Wrong (Index 1)
+        fireEvent.click(screen.getByTestId('option-1-1'));
+        // Answer Q2 Wrong (Index 1)
+        fireEvent.click(screen.getByTestId('option-2-1'));
+
         fireEvent.click(screen.getByRole('button', { name: /Submit Answers/i }));
 
         await waitFor(() => {
@@ -52,8 +56,11 @@ describe('QuizEngine', () => {
         const onNextMock = vi.fn();
         render(<QuizEngine section={mockQuiz} onPass={onPassMock} onNext={onNextMock} />);
 
-        // Select correct answer '2' (Index 1)
-        fireEvent.click(screen.getByTestId('option-1'));
+        // Answer Q1 Correct (Index 0)
+        fireEvent.click(screen.getByTestId('option-1-0'));
+        // Answer Q2 Correct (Index 0)
+        fireEvent.click(screen.getByTestId('option-2-0'));
+
         fireEvent.click(screen.getByRole('button', { name: /Submit Answers/i }));
 
         await waitFor(() => {
