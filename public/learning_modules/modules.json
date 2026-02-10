@@ -18,14 +18,14 @@
             "type": "content",
             "title": "The Paradigm Shift",
             "content": [],
-            "markdownFile": "slides/slide-1.1.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-1.1.md"
           },
           {
             "id": "slide-1.2",
             "type": "content",
             "title": "The Microscopic Scale",
             "content": [],
-            "markdownFile": "slides/slide-1.2.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-1.2.md"
           }
         ]
       },
@@ -60,28 +60,28 @@
             "type": "content",
             "title": "The Concept of Quantization",
             "content": [],
-            "markdownFile": "slides/slide-2.1.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-2.1.md"
           },
           {
             "id": "slide-2.2",
             "type": "content",
             "title": "Wave-Particle Duality",
             "content": [],
-            "markdownFile": "slides/slide-2.2.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-2.2.md"
           },
           {
             "id": "slide-2.3",
             "type": "content",
             "title": "The Double-Slit Experiment",
             "content": [],
-            "markdownFile": "slides/slide-2.3.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-2.3.md"
           },
           {
             "id": "slide-2.4",
             "type": "content",
             "title": "Superposition and the Qubit",
             "content": [],
-            "markdownFile": "slides/slide-2.4.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-2.4.md"
           }
         ]
       },
@@ -116,21 +116,21 @@
             "type": "content",
             "title": "Entanglement: Spooky Action",
             "content": [],
-            "markdownFile": "slides/slide-3.1.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-3.1.md"
           },
           {
             "id": "slide-3.2",
             "type": "content",
             "title": "Heisenberg’s Uncertainty Principle",
             "content": [],
-            "markdownFile": "slides/slide-3.2.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-3.2.md"
           },
           {
             "id": "slide-3.3",
             "type": "content",
             "title": "The Wave Function ($\\Psi$)",
             "content": [],
-            "markdownFile": "slides/slide-3.3.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-3.3.md"
           }
         ]
       },
@@ -165,21 +165,21 @@
             "type": "content",
             "title": "The Birth of Quanta (Planck & Einstein)",
             "content": [],
-            "markdownFile": "slides/slide-4.1.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-4.1.md"
           },
           {
             "id": "slide-4.2",
             "type": "content",
             "title": "The Bohr Model",
             "content": [],
-            "markdownFile": "slides/slide-4.2.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-4.2.md"
           },
           {
             "id": "slide-4.3",
             "type": "content",
             "title": "The 1920s Synthesis",
             "content": [],
-            "markdownFile": "slides/slide-4.3.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-4.3.md"
           }
         ]
       },
@@ -214,28 +214,28 @@
             "type": "content",
             "title": "The Schrödinger Equation",
             "content": [],
-            "markdownFile": "slides/slide-5.1.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-5.1.md"
           },
           {
             "id": "slide-5.2",
             "type": "content",
             "title": "The Measurement Problem",
             "content": [],
-            "markdownFile": "slides/slide-5.2.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-5.2.md"
           },
           {
             "id": "slide-5.3",
             "type": "content",
             "title": "Potential Wells",
             "content": [],
-            "markdownFile": "slides/slide-5.3.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-5.3.md"
           },
           {
             "id": "slide-5.4",
             "type": "content",
             "title": "Quantum Tunneling",
             "content": [],
-            "markdownFile": "slides/slide-5.4.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-5.4.md"
           }
         ]
       },
@@ -270,21 +270,21 @@
             "type": "content",
             "title": "Semiconductors and Transistors",
             "content": [],
-            "markdownFile": "slides/slide-6.1.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-6.1.md"
           },
           {
             "id": "slide-6.2",
             "type": "content",
             "title": "Lasers and LEDs",
             "content": [],
-            "markdownFile": "slides/slide-6.2.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-6.2.md"
           },
           {
             "id": "slide-6.3",
             "type": "content",
             "title": "Medical Visualization (MRI)",
             "content": [],
-            "markdownFile": "slides/slide-6.3.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-6.3.md"
           }
         ]
       },
@@ -319,21 +319,21 @@
             "type": "content",
             "title": "Quantum Computing Principles",
             "content": [],
-            "markdownFile": "slides/slide-7.1.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-7.1.md"
           },
           {
             "id": "slide-7.2",
             "type": "content",
             "title": "Quantum Key Distribution (QKD)",
             "content": [],
-            "markdownFile": "slides/slide-7.2.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-7.2.md"
           },
           {
             "id": "slide-7.3",
             "type": "content",
             "title": "The Quantum Internet",
             "content": [],
-            "markdownFile": "slides/slide-7.3.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-7.3.md"
           }
         ]
       },
@@ -368,28 +368,28 @@
             "type": "content",
             "title": "Post-Quantum Cryptography (PQC)",
             "content": [],
-            "markdownFile": "slides/slide-8.1.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-8.1.md"
           },
           {
             "id": "slide-8.2",
             "type": "content",
             "title": "The Quest for Unification",
             "content": [],
-            "markdownFile": "slides/slide-8.2.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-8.2.md"
           },
           {
             "id": "slide-8.3",
             "type": "content",
             "title": "Macro vs. Micro Horizons",
             "content": [],
-            "markdownFile": "slides/slide-8.3.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-8.3.md"
           },
           {
             "id": "slide-8.4",
             "type": "content",
             "title": "Interpretations of Reality",
             "content": [],
-            "markdownFile": "slides/slide-8.4.md"
+            "markdownFile": "learning_modules/quantum-mechanics/slides/slide-8.4.md"
           }
         ]
       },
@@ -420,6 +420,102 @@
         ],
         "passingThreshold": 0.7,
         "explanation": "Assessing knowledge of PQC, unification challenges, and philosophical interpretations."
+      }
+    ]
+  },
+  {
+    "id": "why-nations-fail",
+    "title": "Why Nations Fail: The Origins of Power, Prosperity, and Poverty",
+    "description": "Understand the critical role of political and economic institutions in determining the fate of nations.",
+    "masterDoc": "master.md",
+    "metadata": {
+      "nextRecommendations": []
+    },
+    "sections": [
+      {
+        "type": "content",
+        "id": "section-1",
+        "title": "Introduction to Institutions",
+        "content": [
+          {
+            "id": "slide-1.1",
+            "type": "content",
+            "title": "The Tale of Two Nogales",
+            "content": [],
+            "markdownFile": "learning_modules/why-nations-fail/slides/slide-1.1.md"
+          },
+          {
+            "id": "slide-1.2",
+            "type": "content",
+            "title": "Implicit vs. Extractive Institutions",
+            "content": [],
+            "markdownFile": "learning_modules/why-nations-fail/slides/slide-1.2.md"
+          }
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "quiz-1",
+        "title": "Check Your Understanding: Institutions",
+        "passingThreshold": 0.8,
+        "explanation": "Focus on the definitions of Inclusive and Extractive institutions discussed in Section 1.",
+        "questions": [
+          {
+            "id": "q1",
+            "type": "multiple-choice",
+            "text": "What is the primary reason given for the difference between Nogales, AZ and Nogales, Sonora?",
+            "options": [
+              "Geographical differences (Climate, Soil)",
+              "Cultural differences (Religion, Work Ethic)",
+              "Institutional differences (Laws, Politics, Economics)",
+              "Disease environments"
+            ],
+            "correctIndex": 2,
+            "explanation": "The authors argue that geography and culture are held constant; the key variable is the institutional framework."
+          },
+          {
+            "id": "q2",
+            "type": "multiple-choice",
+            "text": "Which of the following is a characteristic of Extractive Institutions?",
+            "options": [
+              "Secure property rights for all citizens",
+              "Concentration of political power in a narrow elite",
+              "Free and open markets",
+              "High Government investment in public education"
+            ],
+            "correctIndex": 1,
+            "explanation": "Extractive institutions concentrate power to extract resources from the many to the few."
+          }
+        ]
+      },
+      {
+        "type": "content",
+        "id": "section-2",
+        "title": "The Vicious and Virtuous Circles",
+        "content": [
+          {
+            "id": "slide-2.1",
+            "type": "content",
+            "title": "Feedback Loops",
+            "content": [],
+            "markdownFile": "learning_modules/why-nations-fail/slides/slide-2.1.md"
+          }
+        ]
+      },
+      {
+        "type": "quiz",
+        "id": "quiz-2",
+        "title": "Final Knowledge Gate",
+        "passingThreshold": 1,
+        "questions": [
+          {
+            "id": "q3",
+            "type": "short-answer",
+            "text": "In your own words, explain how inclusive economic institutions foster growth.",
+            "gradingLogic": "ai",
+            "explanation": "Key points: Innovation, secure property rights, level playing field, incentives."
+          }
+        ]
       }
     ]
   }

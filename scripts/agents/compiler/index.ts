@@ -3,14 +3,21 @@ import fs from 'fs-extra';
 import path from 'path';
 import { generateText } from '../../utils/gemini.js'; // Use generateText for simple text output
 import { Logger } from '../../utils/logger.js';
-import { PATHS, safeWriteFile, safeReadJSON, ensureDirs } from '../../utils/fileSystem.js';
+import { getPaths, safeWriteFile, safeReadJSON, ensureDirs } from '../../utils/fileSystem.js';
 
-const logger = new Logger('Compiler');
+const moduleId = process.argv[2];
+if (!moduleId) {
+    console.error('Usage: tsx scripts/agents/compiler/index.ts <moduleId>');
+    process.exit(1);
+}
+
+const logger = new Logger('Compiler', moduleId);
+const PATHS = getPaths(moduleId);
 
 const compileNotes = async () => {
     const startTime = Date.now();
-    logger.info('Starting Compilation...');
-    ensureDirs();
+    logger.info(`Starting Compilation for module: ${moduleId}`);
+    ensureDirs(moduleId);
 
     // 1. Load Inputs
     const summaryPath = path.join(PATHS.RAW, 'research_summary.md');
@@ -20,7 +27,8 @@ const compileNotes = async () => {
     }
     const researchContent = fs.readFileSync(summaryPath, 'utf-8');
 
-    const metadataPath = path.join(PATHS.RAW, '../01_images', 'metadata.json');
+    // Load from new location: 01_compiled/images_metadata.json
+    const metadataPath = path.join(PATHS.COMPILED, 'images_metadata.json');
     const imageMetadata = safeReadJSON(metadataPath) || {};
 
     // Format Image Context

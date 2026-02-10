@@ -2,20 +2,27 @@
 import fs from 'fs-extra';
 import path from 'path';
 
-const BASE_DIR = path.join(process.cwd(), 'source_material');
 
-export const PATHS = {
-    ROOT: BASE_DIR,
-    RAW: path.join(BASE_DIR, '00_raw'),
-    IMAGES: path.join(BASE_DIR, '00_raw', 'images'),
-    COMPILED: path.join(BASE_DIR, '02_compiled'),
-    MASTER: path.join(BASE_DIR, '03_master'),
-    PLAN: path.join(BASE_DIR, '04_plan'),
-    METRICS: path.join(BASE_DIR, 'metrics.json'),
+const BASE_CONTENT_DIR = path.join(process.cwd(), 'public', 'learning_modules');
+
+export const getPaths = (moduleId: string) => {
+    const base = path.join(BASE_CONTENT_DIR, moduleId);
+    return {
+        ROOT: base,
+        RAW: path.join(base, '00_raw'),
+        IMAGES: path.join(base, '00_raw', 'images'),
+        COMPILED: path.join(base, '01_compiled'),
+        MASTER: path.join(base, '02_master'),
+        PLAN: path.join(base, '03_plan'),
+        SLIDES: path.join(base, 'slides'),
+        OUT_IMAGES: path.join(base, 'images'), // Final images
+        METRICS: path.join(base, 'metrics.json'),
+    };
 };
 
-export const ensureDirs = () => {
-    Object.values(PATHS).forEach(p => {
+export const ensureDirs = (moduleId: string) => {
+    const paths = getPaths(moduleId);
+    Object.values(paths).forEach(p => {
         if (!p.endsWith('.json')) {
             fs.ensureDirSync(p);
         }

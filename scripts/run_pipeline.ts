@@ -30,39 +30,47 @@ const runStep = (name: string, scriptPath: string, args: string[] = []) => {
     }
 };
 
+
 const main = async () => {
     logger.info(`Starting Content Factory Pipeline for Topic: "${TOPIC}"`);
     const totalStart = Date.now();
 
+    // Generate Module Slug
+    const slug = TOPIC.toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+
+    logger.info(`Module Slug: "${slug}"`);
+
+    // Pass slug to all agents as second argument
+
     // 1. Researcher
-    runStep('Researcher', 'scripts/agents/researcher/index.ts', [TOPIC]);
+    runStep('Researcher', 'scripts/agents/researcher/index.ts', [TOPIC, slug]);
 
     // 2. Visionary
-    runStep('Visionary', 'scripts/agents/visionary/index.ts');
+    runStep('Visionary', 'scripts/agents/visionary/index.ts', [slug]);
 
-    // 3. Compiler (Not implemented yet? Skipping for now as Researcher feeds Master directly or via simple concatenation?)
-    // In our plan, Compiler merges notes. If it doesn't exist, we might skip to Master if Master can read raw.
-    // Checking file existence...
+    // 3. Compiler
     if (fs.existsSync('scripts/agents/compiler/index.ts')) {
-        runStep('Compiler', 'scripts/agents/compiler/index.ts');
+        runStep('Compiler', 'scripts/agents/compiler/index.ts', [slug]);
     } else {
-        logger.warn('Compiler agent not found, skipping. (Master agent must handle raw notes)');
+        logger.warn('Compiler agent not found, skipping.');
     }
 
     // 4. Master
-    runStep('Master', 'scripts/agents/master/index.ts');
+    runStep('Master', 'scripts/agents/master/index.ts', [slug]);
 
     // 5. Planner
-    runStep('Planner', 'scripts/agents/planner/index.ts');
+    runStep('Planner', 'scripts/agents/planner/index.ts', [slug]);
 
     // 6. Builder (Generates Slides, Quizzes, and module.json)
-    runStep('Builder', 'scripts/agents/builder/index.ts');
+    runStep('Builder', 'scripts/agents/builder/index.ts', [slug]);
 
     // 7. Registry
-    runStep('Registry', 'scripts/utils/update_registry.ts');
+    runStep('Registry', 'scripts/utils/update_registry.ts'); // Registry scans all modules, no slug needed
 
-    logger.info(`=== PALELINE COMPLETED SUCCESSFULLY (${((Date.now() - totalStart) / 1000).toFixed(1)}s) ===`);
-    logger.info(`Content and Registry updated. You can now refresh the app.`);
+    logger.info(`=== PIPELINE COMPLETED SUCCESSFULLY (${((Date.now() - totalStart) / 1000).toFixed(1)}s) ===`);
+    logger.info(`Content and Registry updated for module: ${slug}`);
 };
 
 main();

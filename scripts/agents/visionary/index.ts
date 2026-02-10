@@ -3,29 +3,37 @@ import fs from 'fs-extra';
 import path from 'path';
 import { generateWithMeta } from '../../utils/gemini.js';
 import { Logger } from '../../utils/logger.js';
-import { PATHS, safeWriteJSON, safeReadJSON, ensureDirs } from '../../utils/fileSystem.js';
+import { getPaths, safeWriteJSON, safeReadJSON, ensureDirs } from '../../utils/fileSystem.js';
 
-const logger = new Logger('Visionary');
+const moduleId = process.argv[2];
+if (!moduleId) {
+    console.error('Usage: tsx scripts/agents/visionary/index.ts <moduleId>');
+    process.exit(1);
+}
+
+const logger = new Logger('Visionary', moduleId);
+const PATHS = getPaths(moduleId);
 
 const analyzeImages = async () => {
     const startTime = Date.now();
-    logger.info('Starting Image Analysis...');
-    ensureDirs();
+    logger.info(`Starting Image Analysis for module: ${moduleId}`);
+    ensureDirs(moduleId);
 
     const imagesDir = PATHS.IMAGES;
     if (!fs.existsSync(imagesDir)) {
-        logger.error('No images directory found.');
+        logger.error(`No images directory found at ${imagesDir}`);
         process.exit(1);
     }
 
     const files = fs.readdirSync(imagesDir).filter(f => /\.(jpg|jpeg|png|webp)$/i.test(f));
     logger.info(`Found ${files.length} images to analyze.`);
 
-    const metadataPath = path.join(PATHS.RAW, '../01_images', 'metadata.json');
+    // Metadata lives in 00_raw/images.json or we can put it in 01_compiled
+    // Let's keep it in 01_compiled/images_metadata.json for clean separation? 
+    // Plan said 01_images/metadata.json but we changed structure. 
+    // Let's put it in 01_compiled/images_metadata.json
+    const metadataPath = path.join(PATHS.COMPILED, 'images_metadata.json');
     const existingMetadata = safeReadJSON(metadataPath) || {};
-
-    // Create 01_images dir
-    fs.ensureDirSync(path.join(PATHS.RAW, '../01_images'));
 
     let processedCount = 0;
     let keptCount = 0;
@@ -33,6 +41,8 @@ const analyzeImages = async () => {
     for (const file of files) {
         // Skip if already analyzed
         if (existingMetadata[file]) {
+            const data = existingMetadata[file];
+            if (data.keep) keptCount++;
             continue;
         }
 
@@ -60,9 +70,9 @@ const analyzeImages = async () => {
         try {
             const result = await generateWithMeta(
                 'gemini-2.5-flash',
+                prompt,
                 [
-                    { inlineData: { mimeType, data: base64 } },
-                    { text: prompt }
+                    { inlineData: { mimeType, data: base64 } }
                 ]
             );
 
@@ -74,8 +84,9 @@ const analyzeImages = async () => {
 
             logger.info(`Scores: ${data.score}/10 (${data.type}) - Keep: ${data.keep}`);
 
+            existingMetadata[file] = data;
+
             if (data.keep) {
-                existingMetadata[file] = data;
                 keptCount++;
             } else {
                 // Delete the file to save space? Or just ignore?
@@ -83,11 +94,13 @@ const analyzeImages = async () => {
                 // Let's delete it.
                 fs.removeSync(filePath);
                 logger.info(`Deleted ${file} (Low Score)`);
+                delete existingMetadata[file]; // Don't keep metadata for deleted files
             }
 
             processedCount++;
 
         } catch (error) {
+            // @ts-ignore
             logger.error(`Failed to analyze ${file}: ${error.message}`);
         }
     }

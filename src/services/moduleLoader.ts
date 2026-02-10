@@ -1,7 +1,7 @@
 
 import type { Module } from '../data/modules/schema';
 
-const REGISTRY_URL = '/content/modules.json';
+const REGISTRY_URL = '/learning_modules/modules.json';
 
 export const moduleLoader = {
     async getAllModules(): Promise<Module[]> {
@@ -27,7 +27,7 @@ export const moduleLoader = {
             // We can fetch specific module manifest if registry is lightweight,
             // or just find it in the registry if it's heavy.
             // For robustness, let's try ensuring we get the latest specific manifest.
-            const response = await fetch(`/content/${slug}/module.json?t=${Date.now()}`);
+            const response = await fetch(`/learning_modules/${slug}/module.json?t=${Date.now()}`);
             if (!response.ok) return null;
             return await response.json();
         } catch (error) {

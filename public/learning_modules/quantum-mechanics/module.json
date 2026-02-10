@@ -17,14 +17,14 @@
           "type": "content",
           "title": "The Paradigm Shift",
           "content": [],
-          "markdownFile": "slides/slide-1.1.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-1.1.md"
         },
         {
           "id": "slide-1.2",
           "type": "content",
           "title": "The Microscopic Scale",
           "content": [],
-          "markdownFile": "slides/slide-1.2.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-1.2.md"
         }
       ]
     },
@@ -59,28 +59,28 @@
           "type": "content",
           "title": "The Concept of Quantization",
           "content": [],
-          "markdownFile": "slides/slide-2.1.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-2.1.md"
         },
         {
           "id": "slide-2.2",
           "type": "content",
           "title": "Wave-Particle Duality",
           "content": [],
-          "markdownFile": "slides/slide-2.2.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-2.2.md"
         },
         {
           "id": "slide-2.3",
           "type": "content",
           "title": "The Double-Slit Experiment",
           "content": [],
-          "markdownFile": "slides/slide-2.3.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-2.3.md"
         },
         {
           "id": "slide-2.4",
           "type": "content",
           "title": "Superposition and the Qubit",
           "content": [],
-          "markdownFile": "slides/slide-2.4.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-2.4.md"
         }
       ]
     },
@@ -115,21 +115,21 @@
           "type": "content",
           "title": "Entanglement: Spooky Action",
           "content": [],
-          "markdownFile": "slides/slide-3.1.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-3.1.md"
         },
         {
           "id": "slide-3.2",
           "type": "content",
           "title": "Heisenberg’s Uncertainty Principle",
           "content": [],
-          "markdownFile": "slides/slide-3.2.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-3.2.md"
         },
         {
           "id": "slide-3.3",
           "type": "content",
           "title": "The Wave Function ($\\Psi$)",
           "content": [],
-          "markdownFile": "slides/slide-3.3.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-3.3.md"
         }
       ]
     },
@@ -164,21 +164,21 @@
           "type": "content",
           "title": "The Birth of Quanta (Planck & Einstein)",
           "content": [],
-          "markdownFile": "slides/slide-4.1.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-4.1.md"
         },
         {
           "id": "slide-4.2",
           "type": "content",
           "title": "The Bohr Model",
           "content": [],
-          "markdownFile": "slides/slide-4.2.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-4.2.md"
         },
         {
           "id": "slide-4.3",
           "type": "content",
           "title": "The 1920s Synthesis",
           "content": [],
-          "markdownFile": "slides/slide-4.3.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-4.3.md"
         }
       ]
     },
@@ -213,28 +213,28 @@
           "type": "content",
           "title": "The Schrödinger Equation",
           "content": [],
-          "markdownFile": "slides/slide-5.1.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-5.1.md"
         },
         {
           "id": "slide-5.2",
           "type": "content",
           "title": "The Measurement Problem",
           "content": [],
-          "markdownFile": "slides/slide-5.2.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-5.2.md"
         },
         {
           "id": "slide-5.3",
           "type": "content",
           "title": "Potential Wells",
           "content": [],
-          "markdownFile": "slides/slide-5.3.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-5.3.md"
         },
         {
           "id": "slide-5.4",
           "type": "content",
           "title": "Quantum Tunneling",
           "content": [],
-          "markdownFile": "slides/slide-5.4.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-5.4.md"
         }
       ]
     },
@@ -269,21 +269,21 @@
           "type": "content",
           "title": "Semiconductors and Transistors",
           "content": [],
-          "markdownFile": "slides/slide-6.1.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-6.1.md"
         },
         {
           "id": "slide-6.2",
           "type": "content",
           "title": "Lasers and LEDs",
           "content": [],
-          "markdownFile": "slides/slide-6.2.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-6.2.md"
         },
         {
           "id": "slide-6.3",
           "type": "content",
           "title": "Medical Visualization (MRI)",
           "content": [],
-          "markdownFile": "slides/slide-6.3.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-6.3.md"
         }
       ]
     },
@@ -318,21 +318,21 @@
           "type": "content",
           "title": "Quantum Computing Principles",
           "content": [],
-          "markdownFile": "slides/slide-7.1.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-7.1.md"
         },
         {
           "id": "slide-7.2",
           "type": "content",
           "title": "Quantum Key Distribution (QKD)",
           "content": [],
-          "markdownFile": "slides/slide-7.2.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-7.2.md"
         },
         {
           "id": "slide-7.3",
           "type": "content",
           "title": "The Quantum Internet",
           "content": [],
-          "markdownFile": "slides/slide-7.3.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-7.3.md"
         }
       ]
     },
@@ -367,28 +367,28 @@
           "type": "content",
           "title": "Post-Quantum Cryptography (PQC)",
           "content": [],
-          "markdownFile": "slides/slide-8.1.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-8.1.md"
         },
         {
           "id": "slide-8.2",
           "type": "content",
           "title": "The Quest for Unification",
           "content": [],
-          "markdownFile": "slides/slide-8.2.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-8.2.md"
         },
         {
           "id": "slide-8.3",
           "type": "content",
           "title": "Macro vs. Micro Horizons",
           "content": [],
-          "markdownFile": "slides/slide-8.3.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-8.3.md"
         },
         {
           "id": "slide-8.4",
           "type": "content",
           "title": "Interpretations of Reality",
           "content": [],
-          "markdownFile": "slides/slide-8.4.md"
+          "markdownFile": "learning_modules/quantum-mechanics/slides/slide-8.4.md"
         }
       ]
     },

@@ -4,21 +4,25 @@ import path from 'path';
 import { Logger } from './logger.js';
 
 const logger = new Logger('Registry');
-const CONTENT_DIR = path.join(process.cwd(), 'public', 'content');
+const MODULES_DIR = path.join(process.cwd(), 'public', 'learning_modules');
 
 const updateRegistry = async () => {
     logger.info('Updating Module Registry...');
 
-    if (!fs.existsSync(CONTENT_DIR)) {
-        logger.error('Content directory not found.');
+    if (!fs.existsSync(MODULES_DIR)) {
+        logger.error(`Modules directory not found at ${MODULES_DIR}`);
         return;
     }
 
     const modules = [];
-    const dirs = fs.readdirSync(CONTENT_DIR);
+    const dirs = fs.readdirSync(MODULES_DIR);
 
     for (const dir of dirs) {
-        const modulePath = path.join(CONTENT_DIR, dir, 'module.json');
+        // Skip logs or hidden dirs
+        if (dir.startsWith('_') || dir.startsWith('.')) continue;
+
+        const modulePath = path.join(MODULES_DIR, dir, 'module.json');
+
         if (fs.existsSync(modulePath)) {
             try {
                 const moduleData = fs.readJsonSync(modulePath);
@@ -33,9 +37,9 @@ const updateRegistry = async () => {
         }
     }
 
-    const registryPath = path.join(CONTENT_DIR, 'modules.json');
+    const registryPath = path.join(MODULES_DIR, 'modules.json');
     fs.writeJsonSync(registryPath, modules, { spaces: 2 });
-    logger.info(`Registry updated with ${modules.length} modules.`);
+    logger.info(`Registry updated with ${modules.length} modules at ${registryPath}`);
 };
 
 updateRegistry();

@@ -1,15 +1,26 @@
-
 import { generateWithMeta } from '../../utils/gemini.js';
 import { Logger } from '../../utils/logger.js';
-import { PATHS, safeWriteFile, safeWriteJSON, ensureDirs } from '../../utils/fileSystem.js';
+import path from 'path';
+import { getPaths, safeWriteFile, safeWriteJSON, ensureDirs } from '../../utils/fileSystem.js';
 
-const logger = new Logger('Researcher');
+// CLI Entry Point
+const topic = process.argv[2];
+const moduleId = process.argv[3];
+
+if (!topic || !moduleId) {
+    console.error('Usage: tsx scripts/agents/researcher/index.ts <topic> <moduleId>');
+    console.error('Received:', process.argv);
+    process.exit(1);
+}
+
+const logger = new Logger('Researcher', moduleId);
+const PATHS = getPaths(moduleId);
 
 const research = async (topic: string) => {
     const startTime = Date.now();
-    logger.info(`Starting research on topic: "${topic}"`);
+    logger.info(`Starting research on topic: "${topic}" (Module: ${moduleId})`);
 
-    ensureDirs();
+    ensureDirs(moduleId);
 
     try {
         const prompt = `
@@ -42,42 +53,23 @@ const research = async (topic: string) => {
         }
 
         // 1. Save Raw Links Metadata
-        const linksPath = `${PATHS.RAW}/links.json`;
+        const linksPath = path.join(PATHS.RAW, 'links.json');
         safeWriteJSON(linksPath, metadata || { note: "No grounding metadata returned" });
         logger.info(`Saved grounding metadata to ${linksPath}`);
 
-        // 2. Format Summary with Citations (Grounding usually adds [1] etc., we keep as is for now)
-        // We could process 'metadata.groundingChunks' to make them markdown links, 
-        // but raw text usually has [1] which corresponds to the source.
-
+        // 2. Format Summary with Citations
         let markdownContent = `# Research Summary: ${topic}\n\n${text}\n\n## References\n`;
 
-        if (metadata?.groundingSupports) {
-            // This structure varies. Usually 'groundingChunks' maps to 'webSearchSources'.
-            // Let's dump the sources at the bottom.
-            /*
-              metadata: {
-                webSearchSources: [ { uri: '...', title: '...' }, ... ]
-              }
-            */
-            // @ts-ignore
-            if (metadata.groundingMetadata?.webSearchSources) {
-                // @ts-ignore
-                metadata.groundingMetadata.webSearchSources.forEach((source: any, index: number) => {
-                    markdownContent += `${index + 1}. [${source.title}](${source.uri})\n`;
-                });
-            }
-        }
-        // Fallback if the structure is slightly different (v1beta vs v1)
         // @ts-ignore
-        if (metadata?.webSearchSources) {
+        if (metadata?.groundingSupports || metadata?.webSearchSources) {
             // @ts-ignore
-            metadata.webSearchSources.forEach((source: any, index: number) => {
+            const sources = metadata.groundingMetadata?.webSearchSources || metadata.webSearchSources || [];
+            sources.forEach((source: any, index: number) => {
                 markdownContent += `${index + 1}. [${source.title}](${source.uri})\n`;
             });
         }
 
-        const summaryPath = `${PATHS.RAW}/research_summary.md`;
+        const summaryPath = path.join(PATHS.RAW, 'research_summary.md');
         safeWriteFile(summaryPath, markdownContent);
         logger.info(`Saved research summary to ${summaryPath}`);
 
@@ -106,12 +98,5 @@ const research = async (topic: string) => {
         process.exit(1);
     }
 };
-
-// CLI Entry Point
-const topic = process.argv[2];
-if (!topic) {
-    console.error('Usage: tsx scripts/agents/researcher/index.ts <topic>');
-    process.exit(1);
-}
 
 research(topic);

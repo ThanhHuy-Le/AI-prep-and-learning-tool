@@ -3,14 +3,21 @@ import fs from 'fs-extra';
 import path from 'path';
 import { generateText } from '../../utils/gemini.js';
 import { Logger } from '../../utils/logger.js';
-import { PATHS, safeWriteFile, ensureDirs } from '../../utils/fileSystem.js';
+import { getPaths, safeWriteFile, ensureDirs } from '../../utils/fileSystem.js';
 
-const logger = new Logger('Planner');
+const moduleId = process.argv[2];
+if (!moduleId) {
+    console.error('Usage: tsx scripts/agents/planner/index.ts <moduleId>');
+    process.exit(1);
+}
+
+const logger = new Logger('Planner', moduleId);
+const PATHS = getPaths(moduleId);
 
 const createStudyPlan = async () => {
     const startTime = Date.now();
-    logger.info('Starting Study Plan Generation...');
-    ensureDirs();
+    logger.info(`Starting Study Plan Generation for module: ${moduleId}`);
+    ensureDirs(moduleId);
 
     // 1. Load Master Doc
     const masterPath = path.join(PATHS.MASTER, 'master.md');

@@ -15,21 +15,22 @@ interface SlideRendererProps {
 
 import remarkGfm from 'remark-gfm';
 
-const ExternalMarkdownRenderer: React.FC<{ moduleId: string, fileName: string }> = ({ moduleId, fileName }) => {
+
+const ExternalMarkdownRenderer: React.FC<{ fileName: string }> = ({ fileName }) => {
     const [content, setContent] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         let mounted = true;
         setLoading(true);
-        loadModuleContent(moduleId, fileName).then(text => {
+        loadModuleContent(fileName).then(text => {
             if (mounted) {
                 setContent(text);
                 setLoading(false);
             }
         });
         return () => { mounted = false; };
-    }, [moduleId, fileName]);
+    }, [fileName]);
 
     if (loading) return <div className="flex justify-center p-8"><Loader2 className="w-8 h-8 animate-spin text-blue-500" /></div>;
     if (!content) return <div className="text-red-400">Failed to load content: {fileName}</div>;
@@ -84,7 +85,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
             <div className="space-y-6 min-h-[300px]">
                 {/* External Markdown Content */}
                 {slide.markdownFile && (
-                    <ExternalMarkdownRenderer moduleId="why-nations-fail" fileName={slide.markdownFile} />
+                    <ExternalMarkdownRenderer fileName={slide.markdownFile} />
                 )}
 
                 {/* Legacy Inline Content */}

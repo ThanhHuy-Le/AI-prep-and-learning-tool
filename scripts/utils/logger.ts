@@ -28,11 +28,28 @@ interface MetricEntry {
     success: boolean;
 }
 
+
 export class Logger {
     private agentName: string;
+    private moduleId?: string;
+    private logFile: string;
+    private metricsFile: string;
 
-    constructor(agentName: string) {
+    constructor(agentName: string, moduleId?: string) {
         this.agentName = agentName;
+        this.moduleId = moduleId;
+
+        // Default to root logs if no module ID (e.g. registry updater)
+        const baseDir = moduleId
+            ? path.join(process.cwd(), 'public', 'learning_modules', moduleId)
+            : path.join(process.cwd(), 'public', 'learning_modules', '_logs');
+
+        this.logFile = path.join(baseDir, 'execution.log');
+        this.metricsFile = path.join(baseDir, 'metrics.json');
+
+        if (!fs.existsSync(baseDir)) {
+            fs.mkdirSync(baseDir, { recursive: true });
+        }
     }
 
     private write(level: LogEntry['level'], message: string, data?: any) {
@@ -46,11 +63,12 @@ export class Logger {
 
         // Console Output (Human Readable)
         const color = level === 'ERROR' ? '\x1b[31m' : level === 'WARN' ? '\x1b[33m' : '\x1b[36m';
-        console.log(`${color}[${entry.timestamp}] [${this.agentName}] ${level}: ${message}\x1b[0m`);
+        const modulePrefix = this.moduleId ? `[${this.moduleId}] ` : '';
+        console.log(`${color}[${entry.timestamp}] ${modulePrefix}[${this.agentName}] ${level}: ${message}\x1b[0m`);
         if (data) console.log(JSON.stringify(data, null, 2));
 
         // File Output (JSON Lines)
-        fs.appendFileSync(LOG_FILE, JSON.stringify(entry) + '\n');
+        fs.appendFileSync(this.logFile, JSON.stringify(entry) + '\n');
     }
 
     info(message: string, data?: any) {
@@ -71,15 +89,16 @@ export class Logger {
 
     async logMetric(metric: MetricEntry) {
         let metrics: MetricEntry[] = [];
-        if (fs.existsSync(METRICS_FILE)) {
+        if (fs.existsSync(this.metricsFile)) {
             try {
-                const content = fs.readFileSync(METRICS_FILE, 'utf-8');
+                const content = fs.readFileSync(this.metricsFile, 'utf-8');
                 metrics = JSON.parse(content);
             } catch (e) {
                 // Ignore parse errors, start fresh
             }
         }
+        metric.agent = this.agentName; // Ensure agent name is set
         metrics.push(metric);
-        fs.writeFileSync(METRICS_FILE, JSON.stringify(metrics, null, 2));
+        fs.writeFileSync(this.metricsFile, JSON.stringify(metrics, null, 2));
     }
 }
