@@ -4,4 +4,3 @@ Imagine a classical light switch: it's either ON or OFF. In the quantum world, h
 
 This powerful concept is the engine behind the **qubit** (quantum bit), the basic unit of information in quantum computing. Unlike a classical bit, which must be a definite 0 or 1, a qubit can exist as a **superposition of both 0 and 1 simultaneously**. This ability dramatically increases the information capacity and processing power, as a single qubit can represent a vast range of possibilities. Only when a measurement occurs does the qubit "collapse" into a definite classical state of either 0 or 1.
 
-![Superposition and the Qubit](/content/foundations-and-frontiers-of-quantum-mechanics/images/undefined)

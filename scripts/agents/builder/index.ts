@@ -210,17 +210,14 @@ const runBuilder = async () => {
                     } as ContentSection;
                 }
 
-                let content = await buildSlide(item, masterContent, prevContext);
+                let content = await buildSlide(item, masterContent, prevContext, slug);
 
-                // Fix Slug - though we might not need this if we use relative paths? 
-                // Actually, images might need the slug if we use absolute paths in markdown.
-                // But simplified structure means we can refer to images relatively? 
-                // "images/..."
-                // But the app might expect /learning_modules/[slug]/images/...
-                // Let's replace [module-slug] with the actual path prefix logic or keep it relative?
-                // The SlideRenderer handles relative paths? 
-                // Let's stick to /learning_modules/${slug}/images/... for safety in markdown
-                content = content.replace(/\[module-slug\]/g, `learning_modules/${slug}`);
+                // Normalize any image paths to the correct format.
+                // This catches: /content/[module-slug]/images/..., /content/any-slug/images/..., etc.
+                content = content.replace(
+                    /!\[([^\]]*)\]\([^)]*\/images\/([^)]+)\)/g,
+                    `![$1](/learning_modules/${slug}/images/$2)`
+                );
 
                 const fileName = `slide-${item.id}.md`;
                 const outFile = path.join(slidesDir, fileName);

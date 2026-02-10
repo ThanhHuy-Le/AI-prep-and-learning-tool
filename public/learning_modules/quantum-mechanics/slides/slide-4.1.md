@@ -4,4 +4,3 @@ Before we dive deeper into the quantum realm, let's trace its origins back to tw
 
 Just five years later, in **1905**, **Albert Einstein** took Planck's radical concept and applied it to light itself. He brilliantly explained the **photoelectric effect**, where shining light on a metal surface can eject electrons. Classical wave theory couldn't account for why only light of a certain *frequency* (not just intensity) would trigger this effect. Einstein asserted that light wasn't just a wave; it was also composed of discrete particles, or **"photons"**—essentially light quanta. This groundbreaking work cemented the idea that energy, and even light, comes in indivisible packets, laying the cornerstone for quantum mechanics.
 
-![The Birth of Quanta (Planck & Einstein)](/content/foundations-and-frontiers-of-quantum-mechanics/images/undefined)

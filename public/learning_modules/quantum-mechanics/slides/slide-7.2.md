@@ -6,4 +6,4 @@ The core principle is simple: measuring a quantum system inherently changes its 
 
 Alice and Bob can then perform a quantum test that immediately reveals if any changes have occurred, detecting Eve's presence. If tampering is detected, they discard the compromised key and generate a new one. This ensures no information is ever secretly stolen, making QKD the ultimate frontier in secure communication.
 
-![Quantum Key Distribution (QKD)](/content/foundations-and-frontiers-of-quantum-mechanics/images/7377869b8b9bb6b2633ff4219eb9b983.jpg)
+![Quantum Key Distribution (QKD)](/learning_modules/quantum-mechanics/images/7377869b8b9bb6b2633ff4219eb9b983.jpg)

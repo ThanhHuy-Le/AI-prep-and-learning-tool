@@ -4,4 +4,3 @@ For quantum systems, the **Schrödinger Equation** serves as the **fundamental l
 
 The wave function, as we've learned, mathematically encodes the state of a quantum system, providing **probability amplitudes** for various outcomes. The Schrödinger Equation dictates how this wave function changes over time, influenced by the forces and potential energies acting upon it. Essentially, it replaces the classical notion of a fixed path with a dynamic description of probabilities. By solving this equation, physicists can predict the probable future states of particles, from electrons orbiting a nucleus to the complex interactions within a molecule. It is the primary tool for understanding and predicting quantum phenomena, forming the bedrock of quantum theory.
 
-![The Schrödinger Equation](/content/foundations-and-frontiers-of-quantum-mechanics/images/undefined)

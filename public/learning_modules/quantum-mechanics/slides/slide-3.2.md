@@ -6,4 +6,3 @@ The most famous example involves a particle's **position and momentum**. Imagine
 
 Think of it like trying to catch a very fast, tiny mosquito. If you know exactly where it is at one instant, you have no idea where it's going or how fast. If you know its speed and direction, you can't say precisely where it is *right now*. This principle underlines the probabilistic nature of quantum reality, reminding us that at the smallest scales, certainty is often an illusion.
 
-![Heisenberg’s Uncertainty Principle](/content/foundations-and-frontiers-of-quantum-mechanics/images/undefined)

@@ -6,4 +6,4 @@ This network relies on sending **entangled photons** through **fiber optic cable
 
 The primary benefit is **unprecedented, unhackable communication**, extending QKD's absolute security globally. It also paves the way for **distributed quantum computing**, linking distant quantum processors, and **ultra-precise networked sensors**. Though still in its early stages, the Quantum Internet is poised to fundamentally reshape our digital future, establishing quantum mechanics as the backbone for global connectivity.
 
-![The Quantum Internet](/content/foundations-and-frontiers-of-quantum-mechanics/images/0e30480305641566e03f41a54fe96c58.webp)
+![The Quantum Internet](/learning_modules/quantum-mechanics/images/0e30480305641566e03f41a54fe96c58.webp)

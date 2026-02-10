@@ -6,4 +6,4 @@ At the atomic level, electrons in solids occupy specific **energy bands**. The g
 
 This ability to control electron flow led directly to the invention of the **transistor**. The transistor acts as a tiny electronic switch, amplifying signals or rapidly switching current on and off. Billions of these quantum-engineered switches, integrated into microprocessors, are the fundamental building blocks that power our entire digital world. Without our quantum insights into **band gaps** and electron behavior, the information age as we know it simply wouldn't exist.
 
-![Semiconductors and Transistors](/content/foundations-and-frontiers-of-quantum-mechanics/images/47832587d37e3b9262bf5c91975f668f.jpg)
+![Semiconductors and Transistors](/learning_modules/quantum-mechanics/images/47832587d37e3b9262bf5c91975f668f.jpg)

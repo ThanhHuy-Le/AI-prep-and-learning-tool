@@ -6,4 +6,3 @@ Following the groundbreaking ideas of Planck, Einstein, and Bohr, the 1920s saw 
 
 Crucially, **Max Born** provided the vital **statistical interpretation** of the wave function, asserting that $\Psi$ represents **probability amplitudes**, not a physical "smearing" of a particle. Squaring the wave function's magnitude gives the probability of finding a particle in a given state. Finally, **Paul Dirac** elegantly unified quantum mechanics with special relativity, leading to his famous Dirac equation, which not only predicted the existence of **antimatter** but also laid the groundwork for quantum field theory. Together, these brilliant minds built the comprehensive theoretical framework that defines quantum mechanics.
 
-![The 1920s Synthesis](/content/foundations-and-frontiers-of-quantum-mechanics/images/undefined)

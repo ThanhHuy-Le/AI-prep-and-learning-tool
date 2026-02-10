@@ -1,7 +1,7 @@
 
 import { generateText } from '../../utils/gemini.js';
 
-export const buildSlide = async (item: any, masterContent: string, prevContext: string) => {
+export const buildSlide = async (item: any, masterContent: string, prevContext: string, moduleSlug: string) => {
     const prompt = `
     You are a Content Author for an interactive course.
     
@@ -23,7 +23,7 @@ export const buildSlide = async (item: any, masterContent: string, prevContext: 
     2. **Structure:**
        - **Title:** # ${item.title}
        - **Body:** Markdown text. Use bolding for emphasis.
-       - **Image:** If the plan specified an image (${item.image || 'none'}), include it as: \`![${item.title}](/content/[module-slug]/images/${item.image})\`. (Note: The builder index.ts will handle moving the image).
+       - **Image:** If the plan specified an image (${item.image || 'none'}), include it EXACTLY as: \`![${item.title}](/learning_modules/${moduleSlug}/images/${item.image})\`. Do NOT change the path.
     3. **Tone:** Educational but conversational.
     
     Output ONLY the Markdown content for this slide.

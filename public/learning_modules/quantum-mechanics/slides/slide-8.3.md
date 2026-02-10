@@ -6,4 +6,4 @@ Conversely, when we delve into the **microscopic world** of atoms, subatomic par
 
 This fundamental divergence in how we describe spacetime and matter at different scales—continuous and deterministic for the macro, discrete and probabilistic for the micro—underscores why a **Theory of Everything** remains an elusive yet critical quest.
 
-![Macro vs. Micro Horizons](/content/foundations-and-frontiers-of-quantum-mechanics/images/c8f6c14e361c946cab1b7c839f3cae0e.jpg)
+![Macro vs. Micro Horizons](/learning_modules/quantum-mechanics/images/c8f6c14e361c946cab1b7c839f3cae0e.jpg)

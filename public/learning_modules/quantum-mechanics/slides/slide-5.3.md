@@ -6,4 +6,4 @@ However, quantum mechanics offers a profound departure from this intuition. Part
 
 This astonishing phenomenon is known as **Quantum Tunneling**. It's not a breach of energy conservation but a manifestation of the particle's wave-like nature. Quantum tunneling is crucial for processes like nuclear fusion in stars, where atomic nuclei overcome electrostatic repulsion, and for the operation of modern technologies such as flash memory and scanning tunneling microscopes. It truly highlights how quantum probabilities defy our macroscopic experience.
 
-![Potential Wells](/content/foundations-and-frontiers-of-quantum-mechanics/images/f9d201a291fbec7ecec21a90900932ef.jpg)
+![Potential Wells](/learning_modules/quantum-mechanics/images/f9d201a291fbec7ecec21a90900932ef.jpg)

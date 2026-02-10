@@ -56,7 +56,7 @@ const ExternalMarkdownRenderer: React.FC<{ fileName: string }> = ({ fileName }) 
                     th: ({ node, ...props }) => <th className="px-6 py-3 bg-gray-800 text-left text-xs font-medium text-gray-400 uppercase tracking-wider" {...props} />,
                     td: ({ node, ...props }) => <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300 border-t border-gray-800" {...props} />,
                     img: ({ node, ...props }) => (
-                        <img className="rounded-xl shadow-lg my-6 max-h-[400px] w-auto mx-auto border border-gray-700" {...props} />
+                        <img className="rounded-xl shadow-lg my-6 w-full max-w-2xl mx-auto border border-gray-700" {...props} />
                     ),
                     a: ({ node, ...props }) => <a className="text-blue-400 hover:text-blue-300 underline transition-colors" target="_blank" rel="noopener noreferrer" {...props} />
                 }}

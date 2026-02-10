@@ -6,4 +6,3 @@ Quantum mechanics also illuminates the principles behind everyday light sources 
 
 Similarly, **Light-Emitting Diodes (LEDs)** convert electrical energy directly into light. When electrons within a semiconductor material transition from a higher energy band to a lower one, they release their excess energy in the form of photons. The specific **band gap** of the semiconductor determines the energy (and thus the color) of the emitted light. Both lasers and LEDs powerfully showcase how our understanding of quantum energy levels has enabled us to engineer the very light we use daily.
 
-![Lasers and LEDs](/content/foundations-and-frontiers-of-quantum-mechanics/images/undefined)

@@ -6,4 +6,3 @@ Before a measurement, a quantum system's state is described by its **wave functi
 
 This abrupt and non-deterministic transformation from potentiality to actuality is deeply counter-intuitive. Why does observation cause this collapse? How does it "choose" which definite state to settle into? Is "consciousness" involved, or is it merely an interaction with a classical apparatus? There is no consensus among physicists, making it an active area of debate and philosophical inquiry, probing the very nature of reality itself.
 
-![The Measurement Problem](/content/foundations-and-frontiers-of-quantum-mechanics/images/undefined)

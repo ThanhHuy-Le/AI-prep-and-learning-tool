@@ -6,4 +6,4 @@ However, when individual **electrons** (or even photons) are fired one by one th
 
 Even more profoundly, if scientists try to observe *which* slit a particle goes through, the interference pattern vanishes, and the particles suddenly behave like classical, discrete entities. This experiment beautifully demonstrates that quantum objects inherently possess both **wave-like** and **particle-like** characteristics simultaneously, and their observed behavior can be influenced by the act of measurement itself.
 
-![The Double-Slit Experiment](/content/foundations-and-frontiers-of-quantum-mechanics/images/ce14b814332c19c93dd3d59fd0a401eb.jpg)
+![The Double-Slit Experiment](/learning_modules/quantum-mechanics/images/ce14b814332c19c93dd3d59fd0a401eb.jpg)

@@ -8,4 +8,4 @@ Even more powerfully, **entanglement** allows qubits to become inherently linked
 
 This combination of superposition and entanglement enables quantum computers to explore countless possibilities **simultaneously**, rather than sequentially. This massive parallel exploration of state space is what gives quantum computers their potential to tackle problems that are intractable for even the most powerful classical supercomputers, from complex molecular simulations to breaking advanced encryption.
 
-![Quantum Computing Principles](/content/foundations-and-frontiers-of-quantum-mechanics/images/15e529ba0703b3d506716800f5ca6e34.jpg)
+![Quantum Computing Principles](/learning_modules/quantum-mechanics/images/15e529ba0703b3d506716800f5ca6e34.jpg)

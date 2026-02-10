@@ -6,4 +6,3 @@ In classical physics, we describe a particle by its precise position and momentu
 
 The wave function itself doesn't directly tell you where a particle *is*. Instead, it provides **probability amplitudes**. Here’s the key: by **squaring the magnitude** of the wave function ($|\Psi|^2$), physicists can calculate the **probability** of finding a particle in a specific location, or indeed, the probability of it having a particular property like a certain energy or momentum. It's the central equation for predicting outcomes in the probabilistic quantum universe.
 
-![The Wave Function ($\Psi$)](/content/foundations-and-frontiers-of-quantum-mechanics/images/undefined)
