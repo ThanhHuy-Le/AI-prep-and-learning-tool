@@ -1,13 +1,36 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { whyNationsFailModule } from '../../data/modules/why-nations-fail';
 import { useStore } from '../../stores/useStore';
-import { Book, Play } from 'lucide-react';
+import { moduleLoader } from '../../services/moduleLoader';
+import type { Module } from '../../data/modules/schema';
+import { Book, Play, Loader2 } from 'lucide-react';
 
 export const ModuleSelector: React.FC = () => {
     const { startModule } = useStore();
+    const [modules, setModules] = useState<Module[]>([]);
+    const [loading, setLoading] = useState(true);
 
-    // In a real app, we'd have a list of modules. For now, just one.
-    const modules = [whyNationsFailModule];
+    useEffect(() => {
+        const loadModules = async () => {
+            const fetched = await moduleLoader.getAllModules();
+            if (fetched.length > 0) {
+                setModules(fetched);
+            } else {
+                // Fallback to hardcoded if no dynamic modules found (for demo/dev)
+                setModules([whyNationsFailModule]);
+            }
+            setLoading(false);
+        };
+        loadModules();
+    }, []);
+
+    if (loading) {
+        return (
+            <div className="min-h-screen bg-gray-950 flex items-center justify-center text-white">
+                <Loader2 className="w-12 h-12 animate-spin text-blue-500" />
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-screen bg-gray-950 text-white p-8">

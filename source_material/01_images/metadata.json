@@ -1,0 +1,107 @@
+{
+  "0e30480305641566e03f41a54fe96c58.webp": {
+    "description": "A close-up, high-angle photograph showcasing key components of network technology, bathed in a vibrant blue light. In the foreground on the left, an RJ45 Ethernet connector is prominently featured, glowing with a bright blue luminescence, indicating a wired connection. To the right and slightly in the background, a bundle of thin optical fibers radiates bright blue light, representing fiber optic communication. Below these elements, parts of a dark keyboard are visible, with the 'M' key being distinctly recognizable. The overall lighting is dim, accentuating the glowing components and creating a futuristic, high-tech aesthetic.",
+    "type": "photo",
+    "score": 8,
+    "text_content": "M",
+    "keep": true
+  },
+  "15e529ba0703b3d506716800f5ca6e34.jpg": {
+    "description": "The image depicts a dynamic, abstract representation of binary data in a digital space. Numerous translucent '0's and '1's are scattered across the frame, varying in size and focus, creating a sense of depth and movement. They are set against a dark, technologically themed background featuring blurred glowing lines, interconnected dots, and subtle geometric patterns in gradients of blue, green, and hints of yellow, evoking a sense of data flow, networks, or a virtual environment.",
+    "type": "other",
+    "score": 7,
+    "text_content": "The digits '0' and '1' are prominently displayed.",
+    "keep": true
+  },
+  "33d5962c5eda9b2c2211b0e4afcf3d35.jpg": {
+    "description": "The image is a 3D diagram illustrating an experimental setup. It depicts a C-shaped magnet with its North (N) and South (S) poles labeled. The South pole has a wedge shape, creating a non-uniform magnetic field in the gap. A yellow arrow indicates a 'beam of silver atoms' entering this magnetic field region. Inside the gap, near the entrance of the beam, two points, 'P' and 'Q', are marked slightly above and below the central path of the incoming beam, respectively. The background is a solid blue color. A copyright notice is visible at the bottom left.",
+    "type": "diagram",
+    "score": 9,
+    "text_content": "beam of silver atoms, S, P, Q, N, ©1998 Encyclopaedia Britannica, Inc.",
+    "keep": true
+  },
+  "3473bb6b4949687ac8af9f3df271cbea.png": {
+    "description": "A digital graphic featuring a dark blue background with several gradient-filled blue circular overlays. In the center, a prominent, larger blue circle contains two white icons connected by a horizontal arrow. On the left is an open padlock icon, symbolizing an unlocked state or access. An arrow points from this padlock to the right. On the right is a clock icon encircled by a curved arrow, which typically represents time, history, refresh, or a cyclical process. The overall visual suggests a concept related to transitioning from an unlocked or accessible state to something governed by time or a historical record. In the bottom-left corner, the brand name 'QuSecure' is displayed in white text.",
+    "type": "diagram",
+    "score": 8,
+    "text_content": "QuSecure",
+    "keep": true
+  },
+  "3d84b461cf531d3bb11120c0b294a7e4.jpg": {
+    "description": "A high-quality photograph taken from Earth orbit, showing a white SpaceX Dragon cargo capsule grappled by the Canadarm2 robotic arm. The capsule is oriented with its forward hatch facing slightly downwards and to the right, and one of its two solar arrays is visible, extending away from the Earth and reflecting sunlight. The robotic arm extends upwards and to the left from the capsule, indicating it is connected to a larger structure (implied to be the International Space Station, though not fully visible). In the background, the curved horizon of Earth is prominently displayed, with vast expanses of white clouds covering large portions of land or ocean. The thin blue band of Earth's atmosphere is visible along the horizon, separating the brightly lit Earth from the deep blackness of space in the upper and left parts of the image. Sunlight illuminates the scene, casting highlights on the spacecraft and the cloud tops, and creating a strong contrast with the dark void of space.",
+    "type": "photo",
+    "score": 9,
+    "text_content": "SPACEX",
+    "keep": true
+  },
+  "47832587d37e3b9262bf5c91975f668f.jpg": {
+    "description": "A close-up, high-angle view of a computer chip (likely a CPU or GPU) mounted on a dark circuit board. The central chip is dark grey or black, featuring an intricate, glowing blue circuit pattern etched onto its surface. Numerous metallic pins extend from the chip's sides, connecting it to the circuit board. The circuit board itself is dark, likely green or black, and is crisscrossed with a dense network of glowing blue traces (conductive pathways). Various smaller electronic components, such as resistors and capacitors, are faintly visible on the board, connected by these illuminated traces. The overall lighting effect is futuristic and emphasizes the internal complexity and connectivity of modern electronics. The image has a shallow depth of field, focusing sharply on the central chip and immediate surrounding traces.",
+    "type": "photo",
+    "score": 8,
+    "text_content": "",
+    "keep": true
+  },
+  "7377869b8b9bb6b2633ff4219eb9b983.jpg": {
+    "description": "An isometric, flat design illustration set against a solid blue background, depicting a central golden key surrounded by a large atomic model-like structure. This structure consists of eight blue spheres (representing electrons) orbiting a central point via white, elliptical paths. Various other elements are connected to these orbiting spheres by white lines: in the top-left, a blue circular play button icon and a circular arrangement of eight reddish-brown, coin-like objects; in the top-right, three vertical white capsules or pills with green checkmarks next to them. Below the central key, to the bottom-left and bottom-right, are two smaller, similar atomic models. The bottom-left model features six blue spheres orbiting a yellow closed padlock, while the bottom-right model features six blue spheres orbiting a grey closed padlock. Shadows are subtly cast by the key and the padlocks, suggesting depth.",
+    "type": "diagram",
+    "score": 8,
+    "text_content": "",
+    "keep": true
+  },
+  "76d3c1f600c590f586860bd68efa2e94.png": {
+    "description": "The image displays the logo for 'Britannica'. It features a stylized icon on the left, depicting a dark blue plant-like emblem (resembling a thistle) on a white rounded-square background. The plant has a central stem, two leaves, and a spiky, radiating flower head. To the right, the word 'Britannica' is written in a bold, white serif-like font against a dark green rectangular background. The overall logo is set on a dark green field.",
+    "type": "other",
+    "score": 7,
+    "text_content": "Britannica",
+    "keep": true
+  },
+  "7deb4b665fe85e4e3b8c6ee80c187d3a.jpg": {
+    "description": "A simple black line drawing on a white background illustrates a physical concept. On the left, a stick figure is depicted riding a wheeled device (resembling a skateboard or small cart) down a curved ramp. Three small circles trail behind the figure, suggesting motion or energy. The curved ramp smoothly transitions into a jagged mountain-like peak on the right. An upward-curving arrow traces a path from the base of the ramp, up the curve, and over the peak. At the very top of the mountain peak, there is a small circle containing the letters \"ro\" (or \"r0\"). A dashed horizontal line extends across the upper portion of the image, positioned above the highest point of the mountain and the figure, potentially indicating a maximum height, a target, or a reference plane.",
+    "type": "diagram",
+    "score": 9,
+    "text_content": "ro",
+    "keep": true
+  },
+  "94db9a373b44738e37c2540a6fb06238.jpg": {
+    "description": "The image is a promotional banner for 'QuSecure Launches QuProtect R3'. On the left side, there is a headshot of a woman, Rebecca Krauthamer, CEO of QuSecure, looking directly at the viewer with a slight smile. She has long, dark hair and green eyes, and is wearing a dark top and a necklace. The background is a dark, abstract pattern with glowing blue lines and circles, suggesting a technological or digital security theme. In the center, large orange and white text announces the product launch. To the right, two digital screens are displayed in an overlapping, angled fashion. The top screen appears to be a desktop interface showing a dashboard with sections like 'Cryptographic Command and Control', 'Critical Condition', 'Detection Overview', 'Symmetric Key Distribution', and 'Compliance Status', with charts and numerical data. The bottom screen resembles a tablet interface, displaying a sidebar menu with options like 'Dashboard', 'Policy Agents', 'Certificates', 'Keys', 'Reports', 'Users', 'Settings', and 'Alerts', along with content related to cryptographic health and recommendations.",
+    "type": "other",
+    "score": 7,
+    "text_content": "QuSecure Launches QuProtect R3\nSimplifying Encryption Modernization\nBy Rebecca Krauthamer, CEO of QuSecure\nQuProtect\nCryptographic Command and Control\nVirtual Certificates\nCritical Condition\nRemediation Cost (USD)\nDetection Overview\nSymmetric Key Distribution\nCompliance Status\nDashboard\nPolicy Agents\nCertificates\nKeys\nReports\nUsers\nSettings\nAlerts\nRecommendations\nAudit Logs\nSymmetric Key Management\nPost-Quantum Cryptography\n14\n1,000\n500\n750\n90%\n80%\n70%\n38%\n22%\n19%\n21%\nTotal Risk Score: 10",
+    "keep": true
+  },
+  "c8f6c14e361c946cab1b7c839f3cae0e.jpg": {
+    "description": "An astrophotography composite image displaying a panoramic night sky with prominent celestial features and a terrestrial foreground. The Andromeda Galaxy (M31) is depicted on the left, appearing as a large, bright spiral galaxy with a distinct central bulge and visible spiral arms and dust lanes. On the right, a significant portion of the Milky Way galaxy stretches diagonally across the frame, showcasing its star-studded band, nebulae, and dark dust clouds in shades of blue, white, and faint pink/red. The entire celestial display is set above a dark silhouette of a mountain range or rugged terrain, providing a sense of scale and an earthly perspective on the cosmic view.",
+    "type": "photo",
+    "score": 9,
+    "text_content": "",
+    "keep": true
+  },
+  "ce14b814332c19c93dd3d59fd0a401eb.jpg": {
+    "description": "The image features a split-screen composition. On the left, a middle-aged man with grey hair, wearing a dark blue zip-up sweater over a white shirt, smiles and looks directly at the viewer. He is pointing his right index finger towards the right side of the frame. In the top-left corner, there is a red square logo with 'World Science Festival'. In the bottom-left, the hashtag '#YourDailyEquation' is visible. The right side of the image is a plain white digital whiteboard area. On this whiteboard, a simple diagram is drawn: a blue outlined parallelogram represents a surface or plane. Two small red dots are on this plane. Above the plane, a yellow wavy line indicates an incoming wave or light, interacting with the surface near the dots. From the red dots, two straight red arrows point diagonally upwards and to the right, suggesting reflection or emission.",
+    "type": "screenshot",
+    "score": 8,
+    "text_content": "World Science Festival\n#YourDailyEquation",
+    "keep": true
+  },
+  "df6722fa964e0b935aec9fd9f1fda969.png": {
+    "description": "A graphic displaying the two-word phrase \"POST QUANTUM\". The word \"POST\" is rendered in a dark grey, slightly textured or stencil-like font. The word \"QUANTUM\" immediately follows \"POST\" and is rendered in a vibrant blue, sans-serif font. The background of the image is a solid dark green color.",
+    "type": "other",
+    "score": 7,
+    "text_content": "POST QUANTUM",
+    "keep": true
+  },
+  "e979617f015f574f1a0ef911da399602.jpg": {
+    "description": "The image is a scientific diagram illustrating the phenomenon of gravitational lensing as observed by the James Webb Space Telescope (JWST). At the center, there is a large square astronomical image depicting a deep field of galaxies, with a prominent galaxy cluster at its core. Many of the more distant background galaxies appear stretched, arced, or multiplied, which are characteristic signs of gravitational lensing. In the bottom-left corner, an illustration of the James Webb Space Telescope is shown, pointing towards the galaxy cluster image. In the top-right corner, a smaller circular image of a spiral galaxy represents a distant background object. White lines are drawn from this distant spiral galaxy, tracing multiple paths through the region of the foreground galaxy cluster, showing how its gravity bends the light. These bent light paths then converge towards the James Webb Space Telescope, indicating how the telescope observes the distorted images of the distant galaxy. The diagram visually explains how a massive foreground object (the galaxy cluster) acts as a 'cosmic magnifying glass' to reveal objects that would otherwise be too faint or distant to see.",
+    "type": "diagram",
+    "score": 9,
+    "text_content": null,
+    "keep": true
+  },
+  "f9d201a291fbec7ecec21a90900932ef.jpg": {
+    "description": "The image is a 2D graph set against a solid blue background, illustrating a potential function V(x) as a red wavy curve against a horizontal 'position x' axis. The red curve depicts a potential well with a central barrier, starting low on the left, rising to a peak, dipping to a lower central minimum, rising to a second peak, and then decreasing to a low value on the right. On the far right, a horizontal black line indicates a higher potential barrier (or step) above the baseline. Several yellow labels and arrows provide context: an arrow points from 'potential function V(x)' to the red curve. A horizontal dotted yellow line, labeled 'E', represents an energy level, cutting across the potential function. A vertical yellow double-headed arrow also labeled 'E' measures the height from the baseline to the energy level. Another vertical yellow double-headed arrow labeled 'V₀' measures the height from the baseline to the top black potential barrier on the far right. A horizontal yellow double-headed arrow labeled 'C' spans a section of the x-axis, indicating a width related to the potential landscape. An arrow on the horizontal axis indicates 'position x'. At the bottom left, there is a copyright notice.",
+    "type": "diagram",
+    "score": 9,
+    "text_content": "potential function V(x)\nposition x\nC\nE\nV₀\n©1998 Encyclopaedia Britannica, Inc.",
+    "keep": true
+  }
+}

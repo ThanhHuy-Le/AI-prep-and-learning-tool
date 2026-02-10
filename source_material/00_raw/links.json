@@ -1,0 +1,621 @@
+{
+  "searchEntryPoint": {
+    "renderedContent": "<style>\n.container {\n  align-items: center;\n  border-radius: 8px;\n  display: flex;\n  font-family: Google Sans, Roboto, sans-serif;\n  font-size: 14px;\n  line-height: 20px;\n  padding: 8px 12px;\n}\n.chip {\n  display: inline-block;\n  border: solid 1px;\n  border-radius: 16px;\n  min-width: 14px;\n  padding: 5px 16px;\n  text-align: center;\n  user-select: none;\n  margin: 0 8px;\n  -webkit-tap-highlight-color: transparent;\n}\n.carousel {\n  overflow: auto;\n  scrollbar-width: none;\n  white-space: nowrap;\n  margin-right: -12px;\n}\n.headline {\n  display: flex;\n  margin-right: 4px;\n}\n.gradient-container {\n  position: relative;\n}\n.gradient {\n  position: absolute;\n  transform: translate(3px, -9px);\n  height: 36px;\n  width: 9px;\n}\n@media (prefers-color-scheme: light) {\n  .container {\n    background-color: #fafafa;\n    box-shadow: 0 0 0 1px #0000000f;\n  }\n  .headline-label {\n    color: #1f1f1f;\n  }\n  .chip {\n    background-color: #ffffff;\n    border-color: #d2d2d2;\n    color: #5e5e5e;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #f2f2f2;\n  }\n  .chip:focus {\n    background-color: #f2f2f2;\n  }\n  .chip:active {\n    background-color: #d8d8d8;\n    border-color: #b6b6b6;\n  }\n  .logo-dark {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #fafafa 15%, #fafafa00 100%);\n  }\n}\n@media (prefers-color-scheme: dark) {\n  .container {\n    background-color: #1f1f1f;\n    box-shadow: 0 0 0 1px #ffffff26;\n  }\n  .headline-label {\n    color: #fff;\n  }\n  .chip {\n    background-color: #2c2c2c;\n    border-color: #3c4043;\n    color: #fff;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #353536;\n  }\n  .chip:focus {\n    background-color: #353536;\n  }\n  .chip:active {\n    background-color: #464849;\n    border-color: #53575b;\n  }\n  .logo-light {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #1f1f1f 15%, #1f1f1f00 100%);\n  }\n}\n</style>\n<div class=\"container\">\n  <div class=\"headline\">\n    <svg class=\"logo-light\" width=\"18\" height=\"18\" viewBox=\"9 9 35 35\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M42.8622 27.0064C42.8622 25.7839 42.7525 24.6084 42.5487 23.4799H26.3109V30.1568H35.5897C35.1821 32.3041 33.9596 34.1222 32.1258 35.3448V39.6864H37.7213C40.9814 36.677 42.8622 32.2571 42.8622 27.0064V27.0064Z\" fill=\"#4285F4\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 43.8555C30.9659 43.8555 34.8687 42.3195 37.7213 39.6863L32.1258 35.3447C30.5898 36.3792 28.6306 37.0061 26.3109 37.0061C21.8282 37.0061 18.0195 33.9811 16.6559 29.906H10.9194V34.3573C13.7563 39.9841 19.5712 43.8555 26.3109 43.8555V43.8555Z\" fill=\"#34A853\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.6559 29.8904C16.3111 28.8559 16.1074 27.7588 16.1074 26.6146C16.1074 25.4704 16.3111 24.3733 16.6559 23.3388V18.8875H10.9194C9.74388 21.2072 9.06992 23.8247 9.06992 26.6146C9.06992 29.4045 9.74388 32.022 10.9194 34.3417L15.3864 30.8621L16.6559 29.8904V29.8904Z\" fill=\"#FBBC05\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 16.2386C28.85 16.2386 31.107 17.1164 32.9095 18.8091L37.8466 13.8719C34.853 11.082 30.9659 9.3736 26.3109 9.3736C19.5712 9.3736 13.7563 13.245 10.9194 18.8875L16.6559 23.3388C18.0195 19.2636 21.8282 16.2386 26.3109 16.2386V16.2386Z\" fill=\"#EA4335\"/>\n    </svg>\n    <svg class=\"logo-dark\" width=\"18\" height=\"18\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"24\" cy=\"23\" fill=\"#FFF\" r=\"22\"/>\n      <path d=\"M33.76 34.26c2.75-2.56 4.49-6.37 4.49-11.26 0-.89-.08-1.84-.29-3H24.01v5.99h8.03c-.4 2.02-1.5 3.56-3.07 4.56v.75l3.91 2.97h.88z\" fill=\"#4285F4\"/>\n      <path d=\"M15.58 25.77A8.845 8.845 0 0 0 24 31.86c1.92 0 3.62-.46 4.97-1.31l4.79 3.71C31.14 36.7 27.65 38 24 38c-5.93 0-11.01-3.4-13.45-8.36l.17-1.01 4.06-2.85h.8z\" fill=\"#34A853\"/>\n      <path d=\"M15.59 20.21a8.864 8.864 0 0 0 0 5.58l-5.03 3.86c-.98-2-1.53-4.25-1.53-6.64 0-2.39.55-4.64 1.53-6.64l1-.22 3.81 2.98.22 1.08z\" fill=\"#FBBC05\"/>\n      <path d=\"M24 14.14c2.11 0 4.02.75 5.52 1.98l4.36-4.36C31.22 9.43 27.81 8 24 8c-5.93 0-11.01 3.4-13.45 8.36l5.03 3.85A8.86 8.86 0 0 1 24 14.14z\" fill=\"#EA4335\"/>\n    </svg>\n    <div class=\"gradient-container\"><div class=\"gradient\"></div></div>\n  </div>\n  <div class=\"carousel\">\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGR9K0JTWKWTsHS9wIiKCIGmMI1KN3GOnTix3TLWyVzZYLX0lbZ0Y97LhehqMrCVxgh1o7O58kFfDkY8N9YRsfY-YSUZiFFjAuf2XLx8MZpWyhh4h30n2h8U1G5FJWSGn-pNhvflmwkggKBVLRGF7sX8ViCZAMPrLBY_v848O_tEc_Y2S59fQEt0XW8bbuuPvmFGIcTpW1K32LbCKzbTtLZPqYCcXI=\">what is quantum mechanics explained</a>\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFGCdscIiC4j7WhPCc1dr32ebtgng4J5ldpCnlxOq0VZ_BI-UL9j8UNcdmxzaxNIMf4cZUMjDgGltSYQDD37CDbQ6EX4swE9JTOHcdJ_GJNEUIrvwV49lPFFQ6Ms4Hunuv3JT_S5i6V67wBmzH8JlQuPzKLy_Yw8-YtzgO7Cjhzn3viqxdCy6TjPR6I2QzNb4_vVaxIhChVGh4DEPv6d2piaiv-ArSw\">quantum key concepts and definitions</a>\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEsoTTY61bOgH_RL3M6UOfeEY7zvjdRr6qxBJjAEuKQJl0DHrkLpFWHhqJpPzGVZZbHY7MRtWQpvw5OdkVuyyZuFeGeR62MceiY9UduP7FeRqKmICx9EcBSnmg0AdAfvtWHxj-FXUa9XaWdjlBmlStbxnx8PqMnVLBPrtxcdBZ87dSyXumSQ8NDla3GHkQ7QrbLiHlGyMcSBbQ-0Dy0YzaEBTW0M3MSaa2a7g0=\">fundamental principles of quantum physics</a>\n  </div>\n</div>\n"
+  },
+  "groundingChunks": [
+    {
+      "web": {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFG3EubRozlCXd_3LpjRyvwOsCku2_KzaxXxaT53YTG5FCLw2V1EIrxwbUSFv4NNIqJWh9TwVNsbTbk2FwoA9aQjlsx5NtXxPQdPEAV8_db4Xh_oKnbj1gKzpwfQYRYv1k4v3l-6zp3fo0=",
+        "title": "wikipedia.org"
+      }
+    },
+    {
+      "web": {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEGhulAYyEuvaWyC6fS9sQ5u0d8VZB_QVYVQMc3B0xAYCcVdVV2vHM6g_E726Co-0QLZzzhrEG-khdIpvH7GqwdHs6j0bDxYicAP_7Eu5-tCFJe-9FvDC8srUFfo2nRrhuUECp4F40g2W-5OZzbMzWzplOsPc3sSGda",
+        "title": "wikipedia.org"
+      }
+    },
+    {
+      "web": {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEmjVAGVudQvl27V-lYBHrEBo_Ur822V_KKJSnGAe94FczUWmJ3OayK1HAf_KpEkhYDdMrWcKRbaSAE2H9P9vjO_Uc-OE1RZl_g4BcAltvU7Q5PBh2Zmh2H29Mo29-xPr_pR5YWgXRYn2nMj6w4xbhC2qM7JOol",
+        "title": "britannica.com"
+      }
+    },
+    {
+      "web": {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGFP54WRzTjd4t4e5cblyb2CF9vFtniWCmLPIYTjxnPem8ZbtjH273_KDf8hbcWMds4P5g7pjpf4BemuIKVX93Zyhzv7I7r3nJIuU_6T8jM7Xeq562QnytkqxDgXCvEt4VWMlPK41suDZQDS-6r9Vj4nNYUJ6LB7mDtJkXIdG7pbTw8vnea4f3FFsYLyRGI4V2-BEg1D28=",
+        "title": "innovationnewsnetwork.com"
+      }
+    },
+    {
+      "web": {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFCWxdaewGV3tPMkRFQS5dbC995LoWYMcNLTmnZyu2V0BwAZw4PErxs1Et02mhL05y8U-CUQqIWB0blkLBWcG_FkaxLFuVx_yg813jy5UvgGDsOVpXTIOdeBZbHDg4Z3d7t4Fs6T7845gSNhEWDVBLmY9k0q8gmlBgCYlU_CZA=",
+        "title": "livescience.com"
+      }
+    },
+    {
+      "web": {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGeYUwL39usfb5JdyxbzGFeoYQuT0BOceQcQfklOj2qMBkcv3jlYkCQw1Fpe0IFed6GSPJZYW1oKTotX7r94V2R4fRzyy46KDK9Rb1QUeTNjoqC8nORO1-T_-HfKVUB8cDrRgeAaQfEOOpHnMHOft0jDl5MCWCc",
+        "title": "energy.gov"
+      }
+    },
+    {
+      "web": {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHpto4za_nXy8o8MlOktTYwUHTo4HYNdYOXW_hOn0FzfJa_aqwl-I3bPs-ZVwyLkidH4wjxBTVQlispzmBkx9q74Tlx4Or6ytaES4Zh_73eEZIJ5NY85pnMYxamnebkVYgXbe6ujjCDY9qBpHYWAn8qQ8iBG8XLa0r-JH89aysZelGYan4k",
+        "title": "chadorzel.com"
+      }
+    },
+    {
+      "web": {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGduwYfmPtKU0OxcAEJL7NH1eFOgOkqV9WMexg767Ar8Ar9hpFwnZ8Bx9NG0Jj4KbqnNmK0PkDK4ux3upyx1_ChZm-MmLTqNNU8e6gnP8ZkhuY_PkCb2U_-Rhzop890fbkH_neD3rY9sOvtS_wr7WDR5usGmfQEg34yivWxVrNOzhVeDNZyxkTjxtv3BHow3N07604KeMg=",
+        "title": "futurelearn.com"
+      }
+    },
+    {
+      "web": {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFTChe03B4PoNjiRCEs6Cj2LbkTTB7rdvGNjWRf6hOTCvG8gd72T1LJvRcaoWJc4GlSZA4LltsCV5FLMP_zyr0IPezadakq600JlRrR6X3jDeLnmPmTlqyj87bQ",
+        "title": "qt.eu"
+      }
+    },
+    {
+      "web": {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFUvQj5CnOYunwObvt0igA5-zohHkynjkKv47axvF6UySXAZ5LOoRbHaSDxQqjxOz7Ja6C7F5fwHVkx1q0QIN7zGOPAD5c6x__5UpW6k_EVLT3CllyckYwEmI4FOGRSeNYSbcdUNxoAfByZ7LAI",
+        "title": "qusecure.com"
+      }
+    },
+    {
+      "web": {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEIWCWeQ6LhlA6FQs7Eb-TXb0qeHH5axnkaQL_ENX7hg5D4FIou_dXR9GKilhpdccFCJpeTyptNyBImXRmcBAHZXgZRsmOWRgzHlebeshsWo-vAWbY6nUKiVctgvDcqj38xC6o7XS105hMjpI61BX9f-cM3T7K0uKm7y_NhLhT93E3v",
+        "title": "postquantum.com"
+      }
+    },
+    {
+      "web": {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEE8zFlaA-6u7XKxkzA15eSFHYPA9fJXVGLOsqvCscG5iHi3NmrvPcwtNAqfnqQxgiXJKiem9we4ENEkeiRJGu2Txu9D0qrCOPg9LtrvlXbL_GabUZqUF4k1AvBdsHQzMowyhGklG6EPZ3OUGcChIGfkQ8Zl18dlA==",
+        "title": "utexas.edu"
+      }
+    },
+    {
+      "web": {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFIsrViRHX-TKJ144IIO4cTwC3oRPlFhAElcqmAmR3GqhUQrH6ycRDpl2fGNAgVVd1yefdRizI_AoI4NiSjE0qtEE7rsBAEDsVj6tVqeztS7j70Kx3PlaaDbq09Qmp4iXX3ZJjtmEZa8lGyvYzuQi5G",
+        "title": "wikipedia.org"
+      }
+    },
+    {
+      "web": {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFx4FyKWsHzcj1y_cotYBQeZ1wcbQesZ4S7Ahs9FHzdb3rASxvDNINoAPF2kKqHFOikhiNgBQUwfouVmvhTigV98fTTqPo-Ds86djR7BG5fvyudJKWYsCcv6bRprXP6_xSjGVZE00COPgoGSaAdYKTCzKOarUNMH0MQEyb-SnoVp8Sp7RfMGSyP6CeH",
+        "title": "techtarget.com"
+      }
+    },
+    {
+      "web": {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGF4H3Vg3Lyg3FkBcUUNeuPP-2haNDr8Gkt816StG5HfzlLFkPIi3vUFlewi4JDvU-LZNJ3hnBVIaC-H2bqZ-WU_xyHwgXJes33ExKrZX_fCJPQNZVPE3sH4MVLjL-i1hFxnqga_WFbX1FEomLYOXUwVw==",
+        "title": "quera.com"
+      }
+    }
+  ],
+  "groundingSupports": [
+    {
+      "segment": {
+        "endIndex": 186,
+        "text": "Quantum mechanics is a foundational theory in physics that describes the behavior of matter and energy at the atomic and subatomic scales, where classical physics ceases to be sufficient"
+      },
+      "groundingChunkIndices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 188,
+        "endIndex": 362,
+        "text": "It has unveiled a universe that often defies everyday intuition, introducing phenomena that are both strange and counterintuitive yet remarkably accurate in their predictions"
+      },
+      "groundingChunkIndices": [
+        1,
+        4
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 555,
+        "endIndex": 663,
+        "text": "*   **Quantization:** The term \"quantum\" itself refers to the smallest discrete unit of a natural phenomenon"
+      },
+      "groundingChunkIndices": [
+        5,
+        6
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 665,
+        "endIndex": 864,
+        "text": "In quantum systems, particles in a bound state can only possess discrete values for properties such as energy or momentum, unlike classical systems where these quantities can be measured continuously"
+      },
+      "groundingChunkIndices": [
+        5,
+        0,
+        6
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 866,
+        "endIndex": 951,
+        "text": "For instance, a beam of light consists of integer numbers of photons, never fractions"
+      },
+      "groundingChunkIndices": [
+        6
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 953,
+        "endIndex": 1126,
+        "text": "*   **Wave-Particle Duality:** Quantum objects exhibit characteristics of both particles (tiny pieces of matter) and waves (disturbances that transfer energy) simultaneously"
+      },
+      "groundingChunkIndices": [
+        5,
+        4,
+        2,
+        7,
+        6
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 1128,
+        "endIndex": 1337,
+        "text": "This is famously demonstrated by the double-slit experiment, where particles like electrons create an interference pattern as if they were waves, even though each is detected at a single location as a particle"
+      },
+      "groundingChunkIndices": [
+        4,
+        6
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 1339,
+        "endIndex": 1459,
+        "text": "*   **Superposition:** A quantum particle can exist in multiple states at the same time until it is observed or measured"
+      },
+      "groundingChunkIndices": [
+        8,
+        3,
+        9
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 1461,
+        "endIndex": 1583,
+        "text": "For example, a quantum bit (qubit) can be both 0 and 1 simultaneously, enabling parallel computations in quantum computing"
+      },
+      "groundingChunkIndices": [
+        3,
+        9
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 1585,
+        "endIndex": 1808,
+        "text": "*   **Entanglement:** This occurs when two or more quantum particles become interconnected in such a way that the quantum state of one instantly influences the state of the others, regardless of the distance separating them"
+      },
+      "groundingChunkIndices": [
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 1810,
+        "endIndex": 1904,
+        "text": "A measurement on one entangled particle immediately correlates with a measurement on the other"
+      },
+      "groundingChunkIndices": [
+        1
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 1906,
+        "endIndex": 2118,
+        "text": "*   **Uncertainty Principle (Heisenberg's Uncertainty Principle):** This principle states that it is impossible to simultaneously predict with precise accuracy both the position and momentum of a quantum particle"
+      },
+      "groundingChunkIndices": [
+        0,
+        8,
+        1,
+        3,
+        10
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 2120,
+        "endIndex": 2199,
+        "text": "Any attempt to measure one property precisely will inherently disturb the other"
+      },
+      "groundingChunkIndices": [
+        1,
+        10,
+        7
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 2201,
+        "endIndex": 2522,
+        "text": "*   **Wave Function (Ψ):** In quantum mechanics, the state of a particle is described by a mathematical entity called a \"wave function.\" This function provides information, in the form of probability amplitudes, about the likelihood of finding a particle at a certain location, with a certain momentum, at a certain time"
+      },
+      "groundingChunkIndices": [
+        5,
+        0,
+        3
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 2524,
+        "endIndex": 2637,
+        "text": "The act of measurement is said to \"collapse\" the wave function, forcing the particle into a single definite state"
+      },
+      "groundingChunkIndices": [
+        7
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 2667,
+        "endIndex": 2823,
+        "text": "The development of quantum mechanics arose from the inability of classical physics to explain certain observations in the late 19th and early 20th centuries"
+      },
+      "groundingChunkIndices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 2826,
+        "endIndex": 2991,
+        "text": "*   **Max Planck (1900):** Often credited with initiating quantum theory, Planck introduced the idea of energy quantization to solve the black-body radiation problem"
+      },
+      "groundingChunkIndices": [
+        0,
+        3
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 2993,
+        "endIndex": 3072,
+        "text": "He proposed that energy is emitted or absorbed in discrete packets, or \"quanta\""
+      },
+      "groundingChunkIndices": [
+        7
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 3074,
+        "endIndex": 3276,
+        "text": "*   **Albert Einstein (1905):** Einstein further developed the concept of quantization to explain the photoelectric effect, proposing that light itself consists of discrete energy packets called photons"
+      },
+      "groundingChunkIndices": [
+        0,
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 3278,
+        "endIndex": 3460,
+        "text": "*   **Niels Bohr (1913):** Bohr applied quantum concepts to the atomic model, proposing that electrons orbit the nucleus in specific, quantized energy levels without radiating energy"
+      },
+      "groundingChunkIndices": [
+        0,
+        2
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 3462,
+        "endIndex": 3606,
+        "text": "His theory established the existence of stationary, non-radiating states and linked radiation frequency to energy differences during transitions"
+      },
+      "groundingChunkIndices": [
+        2
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 3608,
+        "endIndex": 3887,
+        "text": "*   **Mid-1920s:** The \"old quantum theory\" evolved into a more complete framework with significant contributions from:\n    *   **Erwin Schrödinger:** Developed the wave equation (Schrödinger equation) that describes how the quantum state of a physical system evolves over time"
+      },
+      "groundingChunkIndices": [
+        0,
+        3
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 3893,
+        "endIndex": 3977,
+        "text": "*   **Werner Heisenberg:** Formulated matrix mechanics and the uncertainty principle"
+      },
+      "groundingChunkIndices": [
+        0
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 3983,
+        "endIndex": 4063,
+        "text": "*   **Max Born:** Provided the probabilistic interpretation of the wave function"
+      },
+      "groundingChunkIndices": [
+        0
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 4069,
+        "endIndex": 4177,
+        "text": "*   **Paul Dirac:** Unified quantum mechanics with special relativity and developed a more general formalism"
+      },
+      "groundingChunkIndices": [
+        0,
+        11
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 4458,
+        "endIndex": 4568,
+        "text": "It governs how the wave function (which contains all the information about a quantum system) changes over time"
+      },
+      "groundingChunkIndices": [
+        3
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 4570,
+        "endIndex": 4742,
+        "text": "*   **Measurement Problem and Wave Function Collapse:** A core mechanism in quantum mechanics is that the act of observation or measurement fundamentally affects the system"
+      },
+      "groundingChunkIndices": [
+        11,
+        7
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 4823,
+        "endIndex": 4923,
+        "text": "Upon measurement, the wave function \"collapses,\" and the system is found in a single, definite state"
+      },
+      "groundingChunkIndices": [
+        7
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 4925,
+        "endIndex": 5011,
+        "text": "The outcome of an experiment can only be predicted with a certain level of probability"
+      },
+      "groundingChunkIndices": [
+        8,
+        11
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 5013,
+        "endIndex": 5228,
+        "text": "*   **Non-Commutativity of Observables:** The order in which certain pairs of measurements are performed matters, implying that these observables (like position and momentum) cannot be precisely known simultaneously"
+      },
+      "groundingChunkIndices": [
+        0
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 5230,
+        "endIndex": 5283,
+        "text": "This is directly related to the uncertainty principle"
+      },
+      "groundingChunkIndices": [
+        0
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 5423,
+        "endIndex": 5604,
+        "text": "*   **Lasers and Light-Emitting Diodes (LEDs):** These technologies rely on the quantized energy levels of electrons in atoms and their transitions, leading to the emission of light"
+      },
+      "groundingChunkIndices": [
+        5
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 5606,
+        "endIndex": 5855,
+        "text": "*   **Transistors and Microelectronics:** The understanding of electron behavior in semiconductors, governed by quantum mechanics, enabled the development of transistors, which are the building blocks of all modern electronics, including cell phones"
+      },
+      "groundingChunkIndices": [
+        5
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 5857,
+        "endIndex": 6035,
+        "text": "*   **Medical Imaging (MRI):** Magnetic Resonance Imaging (MRI) utilizes the quantum property of nuclear spin to create detailed images of organs and soft tissues within the body"
+      },
+      "groundingChunkIndices": [
+        5
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 6037,
+        "endIndex": 6232,
+        "text": "*   **Electron Microscopes:** These devices use the wave-like properties of electrons to achieve much higher resolution than traditional optical microscopes, allowing for imaging at the nanoscale"
+      },
+      "groundingChunkIndices": [
+        5
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 6234,
+        "endIndex": 6439,
+        "text": "*   **Quantum Computing:** This emerging field utilizes quantum phenomena like superposition and entanglement to perform computations far beyond the capabilities of classical computers for certain problems"
+      },
+      "groundingChunkIndices": [
+        8,
+        3,
+        9
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 6441,
+        "endIndex": 6632,
+        "text": "Quantum computers use \"qubits\" which can exist in multiple states simultaneously, offering exponential speedups for tasks such as database searching, equation solving, and pattern recognition"
+      },
+      "groundingChunkIndices": [
+        8,
+        3
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 6634,
+        "endIndex": 6884,
+        "text": "*   **Quantum Key Distribution (QKD):** QKD is a secure communication method that leverages quantum mechanics principles, such as entanglement and the measurement-disturbance principle, to establish a shared, secret encryption key between two parties"
+      },
+      "groundingChunkIndices": [
+        12,
+        13,
+        10,
+        9,
+        14
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 6886,
+        "endIndex": 7054,
+        "text": "Its security is rooted in the laws of physics, as any attempt by an eavesdropper to intercept the quantum signals will disturb them, making the eavesdropping detectable"
+      },
+      "groundingChunkIndices": [
+        12,
+        10
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 7056,
+        "endIndex": 7149,
+        "text": "This offers a way to \"future-proof\" secret keys against attacks from future quantum computers"
+      },
+      "groundingChunkIndices": [
+        10
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 7455,
+        "endIndex": 7528,
+        "text": "Challenges include maintaining quantum coherence and reducing error rates"
+      },
+      "groundingChunkIndices": [
+        8,
+        3
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 7621,
+        "endIndex": 7835,
+        "text": "*   **Quantum Communication and Internet:** Beyond QKD for secure key exchange, researchers are exploring the development of quantum networks and a quantum internet to transmit information using entangled particles"
+      },
+      "groundingChunkIndices": [
+        8,
+        12,
+        9
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 7837,
+        "endIndex": 8084,
+        "text": "*   **Quantum Sensing and Metrology:** Quantum sensors leverage the sensitivity of quantum systems to detect the tiniest disturbances, promising unprecedented accuracy in measurements for medical diagnostics, imaging, and high-precision navigation"
+      },
+      "groundingChunkIndices": [
+        8
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 8086,
+        "endIndex": 8380,
+        "text": "*   **Post-Quantum Cryptography (PQC):** With the projected threat of large-scale quantum computers breaking current classical encryption methods, there is a strong focus on developing \"quantum-resistant\" classical algorithms that can withstand attacks from both classical and quantum computers"
+      },
+      "groundingChunkIndices": [
+        10,
+        9
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 8382,
+        "endIndex": 8736,
+        "text": "*   **Reconciling Quantum Mechanics with General Relativity:** One of the most significant ongoing debates and challenges in physics is the search for a \"theory of everything\" that can unify quantum mechanics, which describes the very small, with Albert Einstein's general relativity, which describes gravity and the large-scale structure of the universe"
+      },
+      "groundingChunkIndices": [
+        4
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 8738,
+        "endIndex": 8815,
+        "text": "The two theories are not incompatible but currently lack a cohesive framework"
+      },
+      "groundingChunkIndices": [
+        4
+      ]
+    },
+    {
+      "segment": {
+        "startIndex": 8817,
+        "endIndex": 9054,
+        "text": "*   **Interpretations of Quantum Mechanics:** The philosophical implications and interpretations of quantum mechanics, such as the Copenhagen interpretation, Many-Worlds interpretation, and others, continue to be debated among physicists"
+      },
+      "groundingChunkIndices": [
+        6
+      ]
+    }
+  ],
+  "webSearchQueries": [
+    "quantum key concepts and definitions",
+    "what is quantum mechanics explained",
+    "fundamental principles of quantum physics"
+  ]
+}

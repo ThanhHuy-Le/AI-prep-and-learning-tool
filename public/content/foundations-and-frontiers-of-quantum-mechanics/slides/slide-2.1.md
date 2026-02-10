@@ -1,0 +1,5 @@
+# The Concept of Quantization
+
+Remember how we discussed that the universe at the microscopic scale ceases to behave predictably and continuously? This brings us to the very heart of the word "**quantum**." In quantum mechanics, certain physical properties aren't like a ramp you can stand anywhere on; instead, they're like a staircase where you can only occupy specific, **discrete steps**.
+
+This means properties such as **energy**, **angular momentum**, and even light itself, don't exist across a continuous spectrum. Instead, they are restricted to **indivisible units** or "packets." Think of an electron in a bound state, like orbiting an atomic nucleus. Unlike a planet that can orbit at any distance, an electron can only exist in specific, fixed **energy levels**. It can "jump" between these levels, but it can't reside anywhere in between. Similarly, light isn't just a continuous wave but is composed of individual energy packets called **photons**. This fundamental concept of "quantization" is a cornerstone of the quantum world, radically different from the smooth, continuous values we experience in daily life.

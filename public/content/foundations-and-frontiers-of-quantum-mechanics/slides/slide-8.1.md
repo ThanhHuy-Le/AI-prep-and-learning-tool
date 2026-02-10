@@ -1,0 +1,7 @@
+# Post-Quantum Cryptography (PQC)
+
+While the Quantum Internet promises revolutionary secure communication, a crucial challenge arises: powerful quantum computers also pose a significant threat to our *current* digital security. Most encryption methods we use daily—from securing online banking to protecting sensitive government data—rely on mathematical problems that are computationally infeasible for **classical computers** to solve. However, algorithms like **Shor's algorithm** demonstrate that a sufficiently powerful quantum computer could break these protections with alarming speed.
+
+**Post-Quantum Cryptography (PQC)** is a proactive field dedicated to developing new cryptographic algorithms that can resist attacks from both classical and future quantum computers. The goal isn't to use quantum phenomena, but to create classical algorithms that remain secure even when faced with quantum computational power. This race is crucial because adversaries could "harvest now, decrypt later"—storing currently encrypted data to decrypt it once quantum computers are mature. PQC aims to safeguard our digital future against this looming threat, ensuring data integrity and confidentiality in a truly quantum age.
+
+![Post-Quantum Cryptography (PQC)](/content/foundations-and-frontiers-of-quantum-mechanics/images/df6722fa964e0b935aec9fd9f1fda969.png)

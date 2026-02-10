@@ -1,0 +1,84 @@
+[
+  {
+    "agent": "Researcher",
+    "step": "Research",
+    "startTime": 1770748610816,
+    "endTime": 1770748611928,
+    "durationMs": 1112,
+    "success": false
+  },
+  {
+    "agent": "Researcher",
+    "step": "Research",
+    "startTime": 1770748640563,
+    "endTime": 1770748678375,
+    "durationMs": 37812,
+    "success": false
+  },
+  {
+    "agent": "Researcher",
+    "step": "Research",
+    "startTime": 1770748712260,
+    "endTime": 1770748725984,
+    "durationMs": 13724,
+    "success": true,
+    "tokensIn": 118,
+    "tokensOut": 1744
+  },
+  {
+    "agent": "Visionary",
+    "step": "Analyze",
+    "startTime": 1770748877428,
+    "endTime": 1770749012644,
+    "durationMs": 135216,
+    "success": true
+  },
+  {
+    "agent": "Compiler",
+    "step": "Compile",
+    "startTime": 1770749643672,
+    "endTime": 1770749662676,
+    "durationMs": 19004,
+    "success": true
+  },
+  {
+    "agent": "Master",
+    "step": "Create",
+    "startTime": 1770749663988,
+    "endTime": 1770749690363,
+    "durationMs": 26375,
+    "success": true
+  },
+  {
+    "agent": "Planner",
+    "step": "Plan",
+    "startTime": 1770749691678,
+    "endTime": 1770749708583,
+    "durationMs": 16905,
+    "success": true
+  },
+  {
+    "agent": "Builder",
+    "step": "BuildAll",
+    "startTime": 1770749791161,
+    "endTime": 1770749791164,
+    "durationMs": 3,
+    "success": true
+  },
+  {
+    "agent": "Builder",
+    "step": "BuildAll",
+    "startTime": 1770749846595,
+    "endTime": 1770750027579,
+    "durationMs": 180984,
+    "success": true
+  },
+  {
+    "agent": "Builder",
+    "step": "BuildAll",
+    "startTime": 1770750944803,
+    "endTime": 1770751121641,
+    "durationMs": 176838,
+    "success": true
+  }
+]
