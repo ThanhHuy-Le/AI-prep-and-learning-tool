@@ -3,6 +3,7 @@ import fs from 'fs-extra';
 import path from 'path';
 import { generateText } from '../../utils/gemini.js';
 import { Logger } from '../../utils/logger.js';
+import { getModel } from '../../utils/config.js';
 import { getPaths, safeWriteFile, ensureDirs } from '../../utils/fileSystem.js';
 
 const moduleId = process.argv[2];
@@ -50,10 +51,10 @@ const createMasterDoc = async () => {
     `;
 
     try {
-        logger.info('Sending to Gemini 3.0 for Master Doc generation...');
-        // gemini-3-flash-preview for reasoning/long context
+        const model = getModel('always-quality');
+        logger.info(`Sending to ${model} for Master Doc generation...`);
         const response = await generateText(
-            'gemini-3-flash-preview',
+            model,
             prompt
         );
 

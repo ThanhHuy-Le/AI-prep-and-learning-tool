@@ -3,6 +3,7 @@ import fs from 'fs-extra';
 import path from 'path';
 import { generateText } from '../../utils/gemini.js';
 import { Logger } from '../../utils/logger.js';
+import { getModel } from '../../utils/config.js';
 import { getPaths, safeWriteFile, ensureDirs } from '../../utils/fileSystem.js';
 
 const moduleId = process.argv[2];
@@ -63,9 +64,10 @@ const createStudyPlan = async () => {
     `;
 
     try {
-        logger.info('Sending to Gemini 3.0 for Planning...');
+        const model = getModel('always-quality');
+        logger.info(`Sending to ${model} for Planning...`);
         const response = await generateText(
-            'gemini-3-flash-preview',
+            model,
             prompt
         );
 

@@ -1,7 +1,8 @@
 
 import { generateText } from '../../utils/gemini.js';
+import type { ModelVersion } from '../../utils/config.js';
 
-export const buildSlide = async (item: any, masterContent: string, prevContext: string, moduleSlug: string) => {
+export const buildSlide = async (item: any, masterContent: string, prevContext: string, moduleSlug: string, model: ModelVersion) => {
     const prompt = `
     You are a Content Author for an interactive course.
     
@@ -29,7 +30,6 @@ export const buildSlide = async (item: any, masterContent: string, prevContext: 
     Output ONLY the Markdown content for this slide.
     `;
 
-    // Use gemini-2.5-flash for speed
-    const content = await generateText('gemini-2.5-flash', prompt);
+    const content = await generateText(model, prompt);
     return content;
 };

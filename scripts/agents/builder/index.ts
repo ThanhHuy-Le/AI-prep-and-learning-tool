@@ -6,6 +6,7 @@ import { getPaths, safeWriteFile, ensureDirs } from '../../utils/fileSystem.js';
 import { buildSlide } from './slide.js';
 import { buildQuiz } from './quiz.js';
 import { parseQuiz } from '../../utils/quizParser.js';
+import { getModel } from '../../utils/config.js';
 
 const moduleId = process.argv[2];
 if (!moduleId) {
@@ -127,7 +128,8 @@ const parsePlan = (planContent: string): { moduleTitle: string, items: PlanItem[
 
 const runBuilder = async () => {
     const startTime = Date.now();
-    logger.info(`Starting Content Build for module: ${moduleId}`);
+    const builderModel = getModel('fast');
+    logger.info(`Starting Content Build for module: ${moduleId} (model: ${builderModel})`);
 
     ensureDirs(moduleId);
 
@@ -210,7 +212,7 @@ const runBuilder = async () => {
                     } as ContentSection;
                 }
 
-                let content = await buildSlide(item, masterContent, prevContext, slug);
+                let content = await buildSlide(item, masterContent, prevContext, slug, builderModel);
 
                 // Normalize any image paths to the correct format.
                 // This catches: /content/[module-slug]/images/..., /content/any-slug/images/..., etc.
@@ -254,7 +256,7 @@ const runBuilder = async () => {
                     } as QuizSection;
                 }
 
-                let content = await buildQuiz(item, masterContent);
+                let content = await buildQuiz(item, masterContent, builderModel);
                 const fileName = `quiz-${item.id}.md`;
                 const outFile = path.join(slidesDir, fileName);
                 safeWriteFile(outFile, content);

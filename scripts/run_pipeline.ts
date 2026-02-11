@@ -4,15 +4,23 @@ import fs from 'fs-extra';
 import path from 'path';
 import { Logger } from './utils/logger.js';
 import dotenv from 'dotenv';
+import { MODELS } from './utils/config.js';
 
 dotenv.config();
 
 const logger = new Logger('Pipeline');
-const TOPIC = process.argv[2];
+const args = process.argv.slice(2);
+const qualityFlag = args.includes('--quality');
+const TOPIC = args.find(a => !a.startsWith('--'));
 
 if (!TOPIC) {
-    logger.error('Please provide a topic. Usage: npx tsx scripts/run_pipeline.ts "Your Topic"');
+    logger.error('Usage: npx tsx scripts/run_pipeline.ts "Your Topic" [--quality]');
     process.exit(1);
+}
+
+if (qualityFlag) {
+    process.env.PIPELINE_QUALITY = 'quality';
+    logger.info(`Quality mode enabled: overridable agents will use ${MODELS.quality}`);
 }
 
 const runStep = (name: string, scriptPath: string, args: string[] = []) => {
@@ -22,7 +30,10 @@ const runStep = (name: string, scriptPath: string, args: string[] = []) => {
         // Use npx tsx to run typescript files directly
         const command = `npx tsx ${scriptPath} ${args.map(a => `"${a}"`).join(' ')}`;
         logger.info(`Running: ${command}`);
-        execSync(command, { stdio: 'inherit' });
+        execSync(command, {
+            stdio: 'inherit',
+            env: { ...process.env, PIPELINE_QUALITY: qualityFlag ? 'quality' : '' }
+        });
         logger.info(`=== Step ${name} Compconsted (${((Date.now() - start) / 1000).toFixed(1)}s) ===`);
     } catch (error) {
         logger.error(`=== Step ${name} Failed ===`, error);

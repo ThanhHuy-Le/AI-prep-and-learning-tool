@@ -1,7 +1,8 @@
 
 import { generateText } from '../../utils/gemini.js';
+import type { ModelVersion } from '../../utils/config.js';
 
-export const buildQuiz = async (item: any, masterContent: string) => {
+export const buildQuiz = async (item: any, masterContent: string, model: ModelVersion) => {
     const prompt = `
     You are an Assessment Specialist.
     
@@ -35,7 +36,6 @@ export const buildQuiz = async (item: any, masterContent: string) => {
     Only output the Markdown content.
     `;
 
-    // Use gemini-2.5-flash for speed/structured tasks
-    const content = await generateText('gemini-2.5-flash', prompt);
+    const content = await generateText(model, prompt);
     return content;
 };

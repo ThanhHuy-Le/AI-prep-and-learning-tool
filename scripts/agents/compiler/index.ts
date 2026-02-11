@@ -3,6 +3,7 @@ import fs from 'fs-extra';
 import path from 'path';
 import { generateText } from '../../utils/gemini.js'; // Use generateText for simple text output
 import { Logger } from '../../utils/logger.js';
+import { getModel } from '../../utils/config.js';
 import { getPaths, safeWriteFile, safeReadJSON, ensureDirs } from '../../utils/fileSystem.js';
 
 const moduleId = process.argv[2];
@@ -68,9 +69,10 @@ const compileNotes = async () => {
     `;
 
     try {
-        logger.info('Sending to Gemini 3.0 for compilation...');
+        const model = getModel('always-quality');
+        logger.info(`Sending to ${model} for compilation...`);
         const response = await generateText(
-            'gemini-3-flash-preview',
+            model,
             prompt
         );
 

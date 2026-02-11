@@ -2,6 +2,7 @@
 import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
 import path from 'path';
+import type { ModelVersion } from './config.js';
 
 // Load .env from root
 dotenv.config({ path: path.join(process.cwd(), '.env') });
@@ -15,7 +16,7 @@ if (!API_KEY) {
 // Initialize the client
 const genAI = new GoogleGenAI({ apiKey: API_KEY });
 
-export type ModelVersion = 'gemini-2.5-flash' | 'gemini-3-flash-preview';
+export type { ModelVersion };
 
 /**
  * Returns the full response object, including grounding metadata.

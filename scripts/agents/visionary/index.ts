@@ -3,6 +3,7 @@ import fs from 'fs-extra';
 import path from 'path';
 import { generateWithMeta } from '../../utils/gemini.js';
 import { Logger } from '../../utils/logger.js';
+import { getModel } from '../../utils/config.js';
 import { getPaths, safeWriteJSON, safeReadJSON, ensureDirs } from '../../utils/fileSystem.js';
 
 const moduleId = process.argv[2];
@@ -69,9 +70,9 @@ const analyzeImages = async () => {
 
         try {
             const result = await generateWithMeta(
-                'gemini-2.5-flash',
-                prompt,
+                getModel('always-fast'),
                 [
+                    { text: prompt },
                     { inlineData: { mimeType, data: base64 } }
                 ]
             );
